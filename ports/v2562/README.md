@@ -156,6 +156,14 @@ YukiSU fall back to their bundled images (`v2562_ksu.ko`, `yukisu_ksu.ko`);
 any other manager fails with `FAIL=stage-lkm` instead of loading a foreign
 driver. FinaSU sets `PYB110_KO_DIRECT=1` and loads the bundled module as-is.
 
+YukiSU's stock module is not a working fallback on this chain. It loads and
+answers the driver probe (`ksud debug version` returns 10745, uapi 6,
+`late_load: true`), but it copies the loader's narrow credential into
+`ksu_cred` the same way FinaSU's stock module does. `track_throne` then cannot
+open the 0640 `/data/system/packages.list`, no manager is crowned, and `su`
+stays denied; the app reports "Not installed". It would need the same
+`ksu_cred` normalization as FinaSU.
+
 ## Integration points
 
 - Feature `v2562` in `exploit/rust-kplant` builds `libv2562.so`; the plant is
@@ -165,6 +173,10 @@ driver. FinaSU sets `PYB110_KO_DIRECT=1` and loads the bundled module as-is.
 - Each run stages the module and table into a fresh
   `/data/local/tmp/v2562-<pid>/`: entries touched by the chain become
   vendor-protected, and reusing a directory silently failed a load.
+- The agent resolver holds 512 names, which covers the 442-entry wide table
+  whole. A 320-entry cap silently dropped the tail of the alphabet and made
+  `finit_module` fail with unresolved symbols for managers with more imports
+  (YukiSU has 417); FinaSU's 245-entry table never hit it.
 - `wait_module` accepts `kernelsu` and `kernelsv` and waits up to 300 s.
 - vivo ships no `su` on PATH, so post-plant steps go through
   `ksud debug su`; `wait_su` checks `uid=0` from the same call.
