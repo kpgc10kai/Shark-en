@@ -33,7 +33,7 @@ PROFILE_V2562=6.12.58-android16-6-ga0924fec0959-ab16880834-4k
 [+] agent start pid=17898
 [i] agent=17898 cred=0xffffff884240b300
     [after root+caps] Uid:	2000	2000	2000	0
-    [after root+caps] CapEff:	0000000e00050000
+    [after root+caps] CapEff:	0000000e00050005
 created=222 resolved=222 fallback=23
 guard text=0xffffffd5096b3000+0x4000 vr=0xffffffd509fe2000+0x5000 mods=613
 kprobes total=96 hit=7 wiped=7
@@ -194,7 +194,8 @@ All six stock managers were verified on 17.1.7.6 through the app: KernelSU
 3.3.1, KernelSU-Next 3.4.2, BakaSU (ReSukiSU) 4.2.0-rc3, SukiSU Ultra 4.2.0,
 SukiSU Nova 3.0.0 and YukiSU 1.9.0. Each run ends with `finit rc=0`,
 `KSUD_INSTALL_RC=0`, `SU_ID_RC=0`, `CROWN_PL_RC=0` and `getenforce` back on
-Enforcing, and each manager reports Working.
+Enforcing, and each manager reports Working
+([screenshots](../../docs/v2562-manager-matrix-1776.png)).
 
 Two things make that work for modules that are not Shark's own build:
 
