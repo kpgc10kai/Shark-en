@@ -247,7 +247,8 @@ uploads and re-uploaded APKs are not accepted. See
   `ksud late-load`. The Pro loads its bundled KernelSU-Next LKM; the Ultra
   loads the LKM extracted from the selected manager, except FinaSU, whose
   stock module cannot read its grant store on this device and ships as a
-  self-built image instead.
+  self-built image instead. All seven managers were verified on the Ultra
+  running 17.1.7.6.
   Tap **One-click root** to complete privilege escalation, module installation,
   and manager launch. Temporary root disappears after a reboot; just run it again
   on the next boot.

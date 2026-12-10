@@ -190,13 +190,23 @@ YukiSU fall back to their bundled images (`v2562_ksu.ko`, `yukisu_ksu.ko`);
 any other manager fails with `FAIL=stage-lkm` instead of loading a foreign
 driver. FinaSU sets `PYB110_KO_DIRECT=1` and loads the bundled module as-is.
 
-YukiSU's stock module is not a working fallback on this chain. It loads and
-answers the driver probe (`ksud debug version` returns 10745, uapi 6,
-`late_load: true`), but it copies the loader's narrow credential into
-`ksu_cred` the same way FinaSU's stock module does. `track_throne` then cannot
-open the 0640 `/data/system/packages.list`, no manager is crowned, and `su`
-stays denied; the app reports "Not installed". It would need the same
-`ksu_cred` normalization as FinaSU.
+All six stock managers were verified on 17.1.7.6 through the app: KernelSU
+3.3.1, KernelSU-Next 3.4.2, BakaSU (ReSukiSU) 4.2.0-rc3, SukiSU Ultra 4.2.0,
+SukiSU Nova 3.0.0 and YukiSU 1.9.0. Each run ends with `finit rc=0`,
+`KSUD_INSTALL_RC=0`, `SU_ID_RC=0`, `CROWN_PL_RC=0` and `getenforce` back on
+Enforcing, and each manager reports Working.
+
+Two things make that work for modules that are not Shark's own build:
+
+- The loader's `cap_effective` is widened with `CAP_DAC_READ_SEARCH`
+  (bits 0, 2, 16, 18, 33, 34, 35), so the stock module's inherited
+  `ksu_cred` can open `/data/adb` and `packages.list`. Without it every
+  manager but FinaSU fails its allowlist read and never crowns.
+- ReSukiSU builds its module with `allow_shell` off, so the `su` ioctl
+  refuses uid 2000 and every post-load step (install, allowlist, crown)
+  fails even though the manager itself shows Working. The runner passes
+  `allow_shell=1` to `finit_module` for `com.resukisu.resukisu` only; the
+  other modules reject the unknown parameter.
 
 ## Integration points
 
@@ -240,7 +250,9 @@ stays denied; the app reports "Not installed". It would need the same
 - `FAIL=cred` means the child's cred allocation was not in the trace window.
   The phone stays up; reboot and retry.
 - `FAIL=selinux` means the permissive write did not land. Without permissive
-  SELinux the kprobe reads fail, so the run stops before the gate wipe.
+  SELinux the kprobe reads fail, so the run stops before the gate wipe. The
+  same miss shows up as `register_kprobe = -13` for every name; reboot and
+  retry.
 - A `finit_module` that returns `-EPERM` means the gate wipe missed a probe or
   the notifier. Check the `kprobes total= hit= wiped=` and `nb ... guard`
   lines; reboot and retry.
