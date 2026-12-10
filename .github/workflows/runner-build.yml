@@ -186,7 +186,7 @@ jobs:
           "$OBJCOPY" "$RUNNER_TEMP/libv2502.so" "$RUNNER_TEMP/fresh-v2502.canon.so"
           "$OBJCOPY" "app/app/src/main/jniLibs/arm64-v8a/libv2502.so" \
             "$RUNNER_TEMP/checked-v2502.canon.so"
-          echo "872FEB67AA11B578AD0E061665C386D3B9D8B47BDBAB7DA8A7C30312D4A6AB6E  $RUNNER_TEMP/fresh-v2562.canon.so" \
+          echo "D22B09163B63512E7415BDD26834149C0B5EE93EFF87C4506BD0F2483EF83158  $RUNNER_TEMP/fresh-v2562.canon.so" \
             | sha256sum -c -
           echo "8614B7D44DA12948FAE352B6FA8B01595308B4659255EC4EE9CCD9E69DFFA8A5  $RUNNER_TEMP/checked-v2502.canon.so" \
             | sha256sum -c -

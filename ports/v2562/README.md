@@ -17,9 +17,10 @@ FinaSU): module live, `su -c id` returns uid 0, SELinux back to Enforcing, and
 FinaSU reports Working with its existing superuser and module lists. Two
 adb-driven runs of the same chain preceded it on the same firmware.
 
-17.1.7.6 (`ga0924fec0959`) is wired in with its own constants and symbol table.
-The profile check accepts it, but it has not been run on hardware yet; the OTA
-is applied after the 17.1.6.41 verification.
+17.1.7.6 (`ga0924fec0959`) is verified the same way (2026-12-10): module live,
+`su -c id` returns uid 0, SELinux back to Enforcing, FinaSU keeps its existing
+data and reports Working. The OTA patched CVE-2026-98260 but not 99491, so one
+runner roots both builds.
 
 Representative log from the app:
 
@@ -47,7 +48,7 @@ MODULE_LOADED
 | --- | --- |
 | fake cred, then `ksud late-load` | `ksud`/`init_module` is refused: `hooks_defend.ko` registers a `module_notify_list` COMING notifier that returns `NOTIFY_BAD` (`-EPERM`) before `parse_args()` |
 | one zero write to `sys_exit` tracepoint | the whole ladder is a wacom UHID use-after-free; there is no timer to plant |
-| no BPF | the vendor's `load_module` kprobes are found through `kprobe_table`, and the gate is a plain zero write |
+| no BPF | the vendor's kprobes are found through `kprobe_table`, and each gate is a plain zero write |
 | `ksud` loads the manager LKM | the agent calls `finit_module` on a symbol-baked LKM |
 
 CVE-2026-98260 is not an option on 17.1.7.6: the timer path the old chain needs
@@ -71,24 +72,47 @@ is fixed there. 99491 is unpatched on both builds, so one chain roots both.
 5. The parent forks and the child re-execs `/proc/self/exe plant-agent`, so
    `begin_new_exec()` allocates a fresh cred. `kmem_cache_alloc` tracepoints on
    the pinned CPU give the parent that allocation for the child pid, and it
-   patches uid/gid/euid/fsuid/fsgid plus `cap_effective` and `cap_bset` through
-   the write primitive. `patch_cred_retry` repeats the whole set until
-   `/proc/<pid>/status` shows fsuid 0 with `CAP_SYS_MODULE` and `CAP_MAC_ADMIN`.
+   writes only what the chain needs: `cap_effective`/`cap_bset` at `+0x42`
+   (CAP_SYS_MODULE and CAP_MAC_ADMIN) and fsuid at `+0x20`. uid and euid stay
+   2000 on purpose; `vr.ko` kills a shell-domain task whose effective uid
+   changes. `patch_cred_retry` reads `/proc/<pid>/status` after each write
+   because the uhid write drops a request now and then, and the child blocks in
+   `read()` on the go pipe instead of polling.
 6. The agent resolves the module's undefined imports live. For each name it
    creates a kprobe event, reads `kprobe_table` and takes the probe's `addr`
    field. Reads go through a `do_sys_openat2 +0(%x1):u64` kprobe driven by
-   `syscall(56, AT_FDCWD, addr, ...)`, which needs uid 0 and permissive SELinux.
-   Names the tracer refuses fall back to the per-build link table plus slide: 23
-   of 245 on 17.1.6.41, 22 on 17.1.7.6.
-7. The vendor load gate is wiped: the `load_module` kprobe's `pre_handler` at
-   `+0x40` is zeroed, then `hooks_defend`'s module notifier is unlinked by
-   zeroing the previous node's `next` in `module_notify_list + 0x40`. Zeroing
-   the chain head instead panics.
+   `syscall(56, AT_FDCWD, addr, ...)`, which needs fsuid 0 and permissive
+   SELinux. A read that comes back without a trace record reads as zero and
+   would truncate a module name or a chain pointer, so `kread64` retries until
+   the probe reports. Names the tracer refuses fall back to the per-build link
+   table plus slide: 23 of 245 on 17.1.6.41, 22 on 17.1.7.6.
+7. The vendor gates are wiped. Every write here is read back and retried, and
+   the kread kprobe is parked while a write is in flight because its openat
+   traffic shifts the slab race.
+   - Every kprobe whose handler lives in `hooks_defend`'s text, plus any probe
+     on `load_module`, has its `pre_handler` at `+0x40` zeroed (7 of 96 on
+     17.1.7.6). `load_module` is handled by handler address, not by module:
+     its kretprobe aggregation replaces the module's own `pre_handler`.
+   - `hooks_defend`'s notifier in `module_notify_list + 0x40` is unlinked by
+     zeroing the previous node's `next`. Zeroing the chain head instead panics.
+   - The `funcs` slot of the `module_load` tracepoint is zeroed, and the
+     `sys_enter`/`sys_exit` slots with it. `vr.ko` registers a probe on every
+     tracepoint it can enumerate and calls `do_exit` for a shell-domain task
+     that returns from a syscall holding root, so the loader never survives the
+     first syscall after the cred patch. One `uaf_write` is lossy, so the two
+     syscall slots are wiped 16 times.
+   - `android_rvh_commit_creds` is left alone. That traceiter has no NULL
+     check, so clearing its `funcs` slot oopses every `commit_creds` in the
+     system.
+   - `kptr_restrict` goes to zero so `/proc/kallsyms` reports addresses, and
+     `panic_on_oops`/`panic_on_warn`/`panic_timeout` go to zero so a failure
+     leaves a log instead of rebooting the phone.
 8. `ko_patch` turns every undefined import into `SHN_ABS` at `link + slide`,
-   sets the vermagic to the running release and the agent calls
-   `finit_module`. The agent's cred is root with full caps, so the module's
-   `ksu_cred` is root:root and the grant store opens normally. The parent
-   restores Enforcing once the module is live.
+   sets the vermagic to the running release, and the agent calls
+   `finit_module` in a forked child. The child may be killed without an oops,
+   so the parent keeps the pipe and reports the exit status. The loader's cred
+   is not root, which is why the bundled FinaSU module normalizes `ksu_cred`
+   itself; the parent restores Enforcing once the module is live.
 
 ## Constants
 
@@ -120,7 +144,13 @@ Two 245-entry tables travel with the runner, one per firmware build:
 - `exploit/payload/v2562_finasu_syms_ga0924fec.txt` for 17.1.7.6
 
 Each line is `<name> 0x<link_addr>`, resolved from that build's kallsyms image.
-The runner picks the table from `uname -r` and stages it with the module.
+The runner picks the table from the kernel release and stages it with the
+module. It must read `/proc/version`, not `/proc/sys/kernel/osrelease`: vivo
+returns EACCES for an app uid there, and an empty release silently selected the
+other build's table. On 17.1.7.6 that pointed `alt_cb_patch_nops` (and every
+other import) at the previous kernel's addresses, so `apply_alternatives_module`
+called a stale callback and the loading task died with SIGSEGV and no kernel
+log entry.
 
 ## FinaSU module
 
@@ -207,9 +237,12 @@ stays denied; the app reports "Not installed". It would need the same
   The phone stays up; reboot and retry.
 - `FAIL=selinux` means the permissive write did not land. Without permissive
   SELinux the kprobe reads fail, so the run stops before the gate wipe.
-- A `finit_module` that returns `-EPERM` means the gate wipe missed the probe
-  or the notifier. Check the `load_module probe=` and `unlinked` lines; reboot
-  and retry.
+- A `finit_module` that returns `-EPERM` means the gate wipe missed a probe or
+  the notifier. Check the `kprobes total= hit= wiped=` and `nb ... guard`
+  lines; reboot and retry.
+- A loading task that dies inside `module_finalize` with no kernel log entry
+  almost always means a symbol table from the other kernel build. Check the
+  staged `syms.txt` against `uname -r` before anything else.
 - The manager showing "Not installed" with working `su` is a crown problem,
   not a load problem. Check `CROWN_PL_RC` in the log.
 
