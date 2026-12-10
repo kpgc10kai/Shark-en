@@ -243,6 +243,10 @@ Two things make that work for modules that are not Shark's own build:
 
 - **One run per boot.** Running the chain twice on one boot risks a panic;
   reboot first.
+- Running within a few seconds of `sys.boot_completed` occasionally loses the
+  permissive write (`register_kprobe = -13`) or reboots during the gate wipe.
+  Wait until the launcher is up, as the app flow does; with that wait, four
+  consecutive manager runs were clean.
 - A failed run leaves a parked process and a dirty descriptor pool. Cold reboot
   before retrying.
 - `FAIL=slide` means the leak did not come back canonical or in range. The
