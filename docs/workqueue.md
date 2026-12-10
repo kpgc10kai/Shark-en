@@ -80,7 +80,8 @@ None.
 - **#24 Xiaomi Pad 8** — closed 2026-12-06 after the 48-hour no-reply window; 1/3 result remains in README's Experimental devices with partial success as unstable/self-risk.
 - **PR #68 Find X9** — merged (`2019d9c`); own OPG07 boot image, 3/3 logs, lib SHA verified. Released as 2.5.19.
 
-## Recently closed`n`n- **#84 POCO F7** — 3/3, released as 2.5.22.
+## Recently closed`n`n- **#132 Redmi Note 15 4G** — closed 2026-12-10 as a new-device request; no support.
+- **#84 POCO F7** — 3/3, released as 2.5.22.
 
 - **#39 Xiaomi 14T Pro** — 3/3, released as 2.5.17.
 - **#85 POCO M8 Pro 5G (flourite OS3.0.308)** — 3/3, released as 2.5.21.
@@ -101,8 +102,10 @@ None.
   warning suppression and the fastboot branch are not required for that
   failure. FBE key derivation is the leading mechanism but is not directly
   logged yet.
-- Active test state: gbl_root_hawi uefisecapp/qmcs + fastboot-only boot.efi;
-  keymaster stock; BL unlocked.
+- Active state: full hawi `uefisecapp/qmcs/persist` with the 22-byte
+  `boot.efi`; Android boots `green/locked` and Key Attestation reports
+  `T=TEE`. Physical fastboot is still `unlocked: yes`; BL was not re-locked.
+  Keymaster is stock; userdata was recreated under this bootstate.
 - Failure captures: `gbl-failure-capture/20261209-204608`,
   `gbl-failure-capture/20261209-210153`. Test package:
   `op16-gbl301-fastboot-only`.
@@ -146,10 +149,9 @@ None.
   - `fastboot flashing get_unlock_ability` -> `get_unlock_ability: 1`
   - `fastboot oem oem-unlock-toggle` -> OKAY
   - get_unlock_ability again -> 1 (FRP already enabled)
-- New qmcs test image: `FB2587D3200AC937BC9502E101D81335B7D3728D14D926D3530BA1F2B3AB70B5`.
-- Old qmcs and FRP backed up under `bds-test-backup/`:
+- qmcs images: unlock-test `A03E8A8D...`; first command test
+  `FB2587D3...`. Old qmcs and FRP backed up under `bds-test-backup/`:
   qmcs `1EBF38EA...`, FRP `70E58739...`.
-- `flashing unlock` is not implemented yet; test requires a locked device.
 - `flashing unlock` handler added to hawi FastbootLib. It reads the
   DeviceInfo blob through `QCOM_VERIFIEDBOOT_PROTOCOL.VBRwDeviceState`
   (READ_CONFIG), checks the magic, and writes `is_unlocked=1` only when
@@ -169,7 +171,20 @@ None.
 - FinaSU OP12 runner committed: `libk61157.so` SHA-256
   `82C0C44010175608572981EB4CF9621D5BECBDD607D578FF40FC998F9A3AA2D3`,
   built with `IC_PROFILE_OP12_61157` and `PYB110_MANAGER_PKG` support
-  (`4101eb6`).## Rules
+  (`4101eb6`).
+- hawi mode1 port target: install the QCOM_VERIFIEDBOOT_PROTOCOL hook in
+  `QcomModulePkg/Application/LinuxLoader/LinuxLoader.c` before
+  `FastbootInitialize()` and before the default `boot.efi` `LoadImage`.
+  READ_CONFIG clears is_unlocked/is_unlock_critical; WRITE_CONFIG and
+  WRITE_RPMB_BOOT_INFO are swallowed. This is the same read-only overlay +
+  write-swallow design as gbl-chainload mode1, and is preferred over the
+  unsafe branch patch at stock ABL `0x1EE90`.
+- Mode-1 hook implemented in `VbFakeLock.c`: BDS installs it after
+  `SfbInitializeText()` and before the default `boot.efi` / fastboot.
+  READ_CONFIG clears is_unlocked/is_unlock_critical; WRITE_CONFIG returns
+  success without writing. Test qmcs:
+  `qmcs-bds-mode1.img` SHA-256
+  `4ED0A2F2F0A8A4CCEFC26434A45A7F67A503224B4C0C74D6690473C4C6A8DA3A`.## Rules
 
 - Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
