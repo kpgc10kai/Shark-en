@@ -17,29 +17,33 @@ FinaSU): module live, `su -c id` returns uid 0, SELinux back to Enforcing, and
 FinaSU reports Working with its existing superuser and module lists. Two
 adb-driven runs of the same chain preceded it on the same firmware.
 
-17.1.7.6 (`ga0924fec0959`) is verified the same way (2026-12-10): module live,
-`su -c id` returns uid 0, SELinux back to Enforcing, FinaSU keeps its existing
-data and reports Working. The OTA patched CVE-2026-98260 but not 99491, so one
-runner roots both builds.
+17.1.7.6 (`ga0924fec0959`) is verified the same way (2026-12-10): seven
+app-driven cold boots all reached `finit rc=0`, module live, `su -c id` uid 0,
+SELinux back to Enforcing, and FinaSU keeps its existing data and reports
+Working. The OTA patched CVE-2026-98260 but not 99491, so one runner roots both
+builds.
 
 Representative log from the app:
 
 ```
-PROFILE_V2562=6.12.58-android16-6-g09eda8c8505a-ab15950084-4k
-[+] slide=0x2afce00000
-[i] enforce=Permissive
-[+] agent uid=0 euid=0
-PLANT_CRED_OK child=19010
+V2562_PAYLOAD manager=finasu ota=true release=6.12.58-android16-6-ga0924fec0959-ab16880834-4k
+PROFILE_V2562=6.12.58-android16-6-ga0924fec0959-ab16880834-4k
+[+] slide=0x148d800000
+[i] enforce=0
+[+] agent start pid=17898
+[i] agent=17898 cred=0xffffff884240b300
+    [after root+caps] Uid:	2000	2000	2000	0
+    [after root+caps] CapEff:	0000000e00050000
 created=222 resolved=222 fallback=23
-load_module probe=0xffffff8832f7f980 pre=0xffffffe6cdb50c60
-pre after=0
-guard nb=0xffffffe6c9655c88 prev=0xffffffe6ca4b3090 hop=13
-unlinked
+guard text=0xffffffd5096b3000+0x4000 vr=0xffffffd509fe2000+0x5000 mods=613
+kprobes total=96 hit=7 wiped=7
 ko_patch=0 missing=0
-finit_module=0 errno=0 (Success)
-[3/3] enforce=Enforcing
-PLANT_EXIT
-MODULE_LOADED
+PATCHED=245 MISSING=0 VERMAGIC=6.12.58-android16-6-ga0924fec0959-ab16880834-4k ...
+finit rc=0 errno=0 (Success)
+[2/3] load rc=0
+[3/3] enforce=1
+PLANT_CHILD_EXIT status=0 signal=0
+KernelSU module loaded
 ```
 
 ## Why this needs a separate chain
