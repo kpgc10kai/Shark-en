@@ -199,17 +199,29 @@ B0EB9E9AFE3FF15CF519F14F265B32E0D27062FF33708F195517BF8DD473A33B
 
 ## 6. Phase 3: boot BDS
 
-Do a full reboot, not a soft reboot.
+The validated sequence was:
 
 ```text
-adb reboot
+1. Tap the circular-arrow soft-reboot button in KernelSU
+2. Then do a full reboot
+3. Hold Volume Up during the full reboot
 ```
 
-At boot, hold **Volume Up** until BDS appears.
+The KernelSU soft reboot was performed first on the validated unit. A soft
+reboot alone does not reload UefiSecApp, so it is not expected to show BDS by
+itself. The full reboot is what activates the hawi chain.
+
+Untested variant:
+
+```text
+module install -> full reboot directly, without the soft reboot
+```
+
+This may work, but it was not the sequence validated here.
 
 If Android boots instead, repeat the full reboot and press Volume Up earlier.
-
 If stock fastboot appears, reboot and try Volume Up again.
+
 
 ## 7. Phase 4: BL Tools unlock
 
