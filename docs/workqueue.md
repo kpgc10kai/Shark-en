@@ -266,7 +266,13 @@ None.
   refcnt 0, no oplus kprobe_events/events; loaded but idle on this boot.
 - PMA110 2.6.1 APK hash 048C98DB... unchanged; no device test yet.- Backup helper repo published: https://github.com/kpgc10kai/android-partition-backup
   (public; by-name backup excluding userdata/cache/sd*, verify, PC pull).- qc-hawi customloader repo renamed to `qc-hawi-customloader-op16`
-  (English README default, OP16 description/notes).## Rules
+  (English README default, OP16 description/notes).- OP16 toolkit repaired: generic 30 MiB qmcs removed from the package;
+  `qmcs-op16-301.img` is a demura-preserving 128 MiB FAT16 image.
+  Added compose_qmcs.py, optional .152 patch11 ABL/boot artifacts, and
+  regenerated checksums. Package: `op16-toolkit-20261212.zip`
+  SHA-256 0B279EB3A492147D1232959B2BC82B60D9D8B0D4BD17177F18DFC939F497D261.
+  Still not device-tested; qmcs build must match the target (the bundled image
+  is .301, not .152).## Rules
 
 - Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
