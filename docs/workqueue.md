@@ -262,7 +262,9 @@ None.
   BL Tools reads `Unlock:on Crit:on`. No write performed. Next gate is the
   physically relocked run, then `Unlock Device` write.- PMA110 17.0.2.300 K61269 profile: code + native lib + signed 2.6.1 APK
   built; not device-tested.
-- #139 Xiaomi 17T success report: no action needed; left open.## Rules
+- #139 Xiaomi 17T success report: no action needed; left open.- OP16 guard observation (2026-12-11): `oplus_secure_guard_new` loaded,
+  refcnt 0, no oplus kprobe_events/events; loaded but idle on this boot.
+- PMA110 2.6.1 APK hash 048C98DB... unchanged; no device test yet.## Rules
 
 - Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
