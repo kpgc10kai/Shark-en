@@ -251,6 +251,32 @@ BL Tools  Unlock:off  Crit:off
 
 Do not assume both are off. Lock and unlock history determines `Crit`.
 
+Stock `fastboot flashing lock` only clears `is_unlocked`. It does **not** clear
+`is_unlock_critical`:
+
+```text
+FastbootCmds.c
+  CmdFlashingLock -> SetDeviceUnlock(UNLOCK, FALSE)
+  SetDeviceUnlock -> SetDeviceUnlockValue(UNLOCK, FALSE)
+  SetUnlockValue  -> writes only DevInfo.is_unlocked
+```
+
+If the previous owner had unlocked critical, the initial BL Tools state can be:
+
+```text
+BL Tools  Unlock:off  Crit:on
+```
+
+`Unlock Device` preserves that critical flag, producing:
+
+```text
+BL Tools  Unlock:on  Crit:on
+```
+
+This is consistent with the observed result. To clear critical independently,
+use `Lock Critical`; to set it, use `Unlock Critical`.
+
+
 ### 7.2 Menu
 
 ```text
