@@ -280,7 +280,10 @@ None.
   EF3764F01B59860726F9E56363A3F52C2BB2750E30CF5DB9EDD9708C28DB98A4.
   Awaiting 3/3 clean-boot logs; FinaSU selectable; no support promise.- PR #133 merged as `7680abd` (squash): X300 Ultra 17.1.7.6,
   CVE-2026-99491, seven managers; CI assemble-debug / rust-runners / apk-lib
-  all SUCCESS. Branch deleted.## Rules
+  all SUCCESS. Branch deleted.- Shark-en 2.6.1 released: https://github.com/kpgc10kai/Shark-en/releases/tag/v2.6.1
+  asset Shark-en_2.6.1.apk, SHA-256
+  E1CBCF06A3EBAF7316C8DE36127EB559E45B53FEAC6B185FC98D175B033E40A1.
+  Includes PR #133 V2562 17.1.7.6; PMA110 .300 stays experimental/disabled.## Rules
 
 - Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
