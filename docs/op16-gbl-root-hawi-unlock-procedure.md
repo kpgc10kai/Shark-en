@@ -232,11 +232,50 @@ Android Tools
   -> BL Tools
 ```
 
-Read the top line:
+### 7.1 Read state
+
+On entry BL Tools:
+
+```text
+1. AtUiEnterMenu waits for the Power press that launched it to be released
+2. AtDevInfoRead() reads the whole DeviceInfo blob
+3. The magic must be "ANDROID-BOOT!"
+4. If the magic is wrong: "DeviceInfo not initialized", then exit
+```
+
+The title shows the live DeviceInfo flags:
 
 ```text
 BL Tools  Unlock:off  Crit:off
 ```
+
+Do not assume both are off. Lock and unlock history determines `Crit`.
+
+### 7.2 Menu
+
+```text
+Unlock Device    (or Lock Device, if already unlocked)
+Unlock Critical  (or Lock Critical, if already critical)
+Back
+```
+
+Footer:
+
+```text
+Vol+/- move, power select
+```
+
+The first row is the unlock toggle. The second row is separate.
+
+If the selected action would not change either flag, BL Tools shows:
+
+```text
+State unchanged
+```
+
+and performs no write.
+
+### 7.3 Unlock Device
 
 Select:
 
@@ -244,15 +283,80 @@ Select:
 Unlock Device
 ```
 
-Confirm with Power.
+Press Power.
 
-Expected result:
+A confirmation screen appears:
+
+```text
+Unlock Device - writes DeviceInfo. May cause data loss.
+
+Power = confirm   Vol+/- = cancel
+```
+
+The implementation deliberately stalls 1 second and flushes input so the
+Power press that selected the action cannot auto-confirm the prompt. You must
+press Power again.
+
+If confirmed:
+
+```text
+Applying...
+```
+
+On success:
 
 ```text
 Done. Reboot for the change to take effect.
 ```
 
-Then exit in this order:
+On write failure:
+
+```text
+Write DeviceInfo <status>
+```
+
+The in-memory flags are rolled back; the on-disk blob is unchanged.
+
+### 7.4 Critical is separate
+
+`BlToggleUnlock()` uses:
+
+```c
+NewUnlock   = !Info->is_unlocked;
+NewCritical = Info->is_unlock_critical;
+```
+
+Therefore `Unlock Device` does **not** turn critical on. If the device was
+`Unlock:off Crit:off`, it becomes:
+
+```text
+Unlock:on Crit:off
+```
+
+To enable critical, select the second row:
+
+```text
+Unlock Critical
+```
+
+Its confirmation uses the same pattern:
+
+```text
+Unlock Critical - writes DeviceInfo. May cause data loss.
+
+Power = confirm   Vol+/- = cancel
+```
+
+`BlToggleCritical()` forces `NewUnlock = TRUE`, so this action can set both:
+
+```text
+Unlock:on Crit:on
+```
+
+After a successful write the menu redraws with the new labels. The first row
+becomes `Lock Device`; the second row reflects the new critical state.
+
+### 7.5 Exit
 
 ```text
 BL Tools      -> Back
@@ -260,7 +364,7 @@ Android Tools -> Back
 BDS main menu -> Restart
 ```
 
-Source confirmation:
+Source:
 
 ```text
 BLTools.c:289
@@ -273,9 +377,8 @@ SuperFbEntries.c:706
   SfbAppendBuiltIn (Menu, SfbEntryRestart, L"Restart");
 ```
 
-So the observed `Back`, `Back`, `Restart` sequence is expected: BL Tools
-returns to Android Tools, Android Tools returns to the BDS main menu, and the
-main menu offers Restart.
+BL Tools returns to Android Tools, Android Tools returns to the BDS main menu,
+and the main menu offers Restart.
 
 ## 8. Phase 5: verification
 
@@ -285,13 +388,19 @@ At the next boot, enter BDS again with Volume Up:
 Android Tools -> BL Tools
 ```
 
-Expected:
+Expected after `Unlock Device` only:
+
+```text
+BL Tools  Unlock:on  Crit:off
+```
+
+Expected after `Unlock Critical` as well:
 
 ```text
 BL Tools  Unlock:on  Crit:on
 ```
 
-This is the actual DeviceInfo state.
+Read the actual value; do not assume critical is on.
 
 Android properties are **not** a reliable check here:
 
