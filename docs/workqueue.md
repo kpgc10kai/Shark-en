@@ -272,7 +272,10 @@ None.
   regenerated checksums. Package: `op16-toolkit-20261212.zip`
   SHA-256 D411664C7C6FA77569D65C84AD068881C9565545E3D727593916A32A14EA79C8.
   Still not device-tested; qmcs build must match the target (the bundled image
-  is .301, not .152).## Rules
+  is .301, not .152).- 2.6.1 split build: stable (OP15 g5fd, PMA110 gated Unsupported)
+  SHA-256 A972E482200D243FF4BB2D24678575ED253593A276BDF2C16C2C7F04132B0996;
+  experimental 2.6.1-exp (PMA110 gb1d enabled)
+  SHA-256 55991D23D730B865F4E0AE8DA1176C6CF1B7AB42397288368137D4FD9AB32E18.## Rules
 
 - Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
