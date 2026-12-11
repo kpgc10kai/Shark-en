@@ -260,7 +260,9 @@ None.
   `bl_flasher.sh` installs `tools/BLTools.efi`. The write path is real; the
   remaining uncertainties are locked BDS execution and TEE write acceptance.- hawi unlocked test: 2号機 (SM8975, slot b) boots BDS; Android Tools >
   BL Tools reads `Unlock:on Crit:on`. No write performed. Next gate is the
-  physically relocked run, then `Unlock Device` write.## Rules
+  physically relocked run, then `Unlock Device` write.- PMA110 17.0.2.300 K61269 profile: code + native lib + signed 2.6.1 APK
+  built; not device-tested.
+- #139 Xiaomi 17T success report: no action needed; left open.## Rules
 
 - Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
