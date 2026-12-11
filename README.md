@@ -138,7 +138,7 @@ offsets for another kernel profile.
 | Realme | Realme Neo8 (RMX8899) | ColorOS 16/17 | `6.12.38-android16-5-g844001fb8721-ab14552068-4k`<br>`6.12.69-android16-6-g242e1a07f878-ab15865446-4k`<br>`6.12.69-android16-6-g5fd39602326e-ab16372235-4k` |
 | HONOR | HONOR 600 (VKJ-NX9) | MagicOS 11 / Android 17 | `6.6.118-android15-8-gc901ea41aa32-ab15981388-4k` |
 | vivo | vivo X300 Pro (PD2502 / V2502A) | OriginOS 7 / Android 17 | `6.12.58-android16-6-g7dd0640b94c9-abogki583693127-4k` — **verified 3/3, stable** on the merged runner (canonical `8614b7d4…`; PD2502_A_17.1.13.6.W10) ([notes](ports/v2502/README.md)) |
-| vivo | vivo X300 Ultra (V2562) | OriginOS 16 / 17 | `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k` — **verified 10/10 app-driven cold boots, stable** ([notes](ports/v2562/README.md)) |
+| vivo | vivo X300 Ultra (V2562) | OriginOS 16 / 17 | `6.12.58-android16-6-g09eda8c8505a-ab15950084-4k` (17.1.6.41) — **CVE-2026-99491 chain, verified 3/3 cold boots**<br>`6.12.58-android16-6-ga0924fec0959-ab16880834-4k` (17.1.7.6) — same chain, **verified 7/7 app-driven cold boots** ([notes](ports/v2562/README.md)) |
 | POCO | POCO F7 (onyx) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — same kernel string as X7 Pro, **separate device; verified 3/3, stable** |
 | POCO | POCO F8 Pro (annibale) | HyperOS 4 | `6.6.118-android15-8-g0908354dac1b-ab16143355-4k` — **verified 3/3, stable** |
 | POCO | POCO M8 5G (kunzite) | HyperOS 4 / Android 17 | `6.6.118-android15-8-gc4127a25dcf3-ab15863337-4k` — **verified 3/3, stable** |
@@ -243,10 +243,13 @@ uploads and re-uploaded APKs are not accepted. See
   needed; it uses `uname -r` to automatically match a supported chain: 6.18.21 /
   6.12.69 / 6.12.38 / 6.12.58 / 6.6.118. Two vivo 6.12.58 builds have their
   own chains: the X300 Pro (PD2502) `v2502` chain, verified on its exact
-  release, and the X300 Ultra (V2562) `v2562` chain, verified with 10/10
-  app-driven cold boots, because the vendor blocks `ksud late-load`. The Pro
-  loads its bundled KernelSU-Next LKM; the Ultra loads the LKM extracted from
-  the selected manager, with KernelSU-Next as the verified default.
+  release, and the X300 Ultra (V2562) `v2562` chain, which runs CVE-2026-99491
+  because the 17.1.7.6 OTA patched the 98260 timer chain and the vendor blocks
+  `ksud late-load`. The Pro loads its bundled KernelSU-Next LKM; the Ultra
+  loads the LKM extracted from the selected manager, except FinaSU, whose
+  stock module cannot read its grant store on this device and ships as a
+  self-built image instead. All seven managers were verified on the Ultra
+  running 17.1.7.6.
   Tap **One-click root** to complete privilege escalation, module installation,
   and manager launch. Temporary root disappears after a reboot; just run it again
   on the next boot.
@@ -505,6 +508,8 @@ installed alongside this one, but settings and history are not migrated.
   not bundled with Shark-en.
 - KPM is not enabled yet.
 - CVE-2026-98260 is a race-condition UAF; any run can cause a kernel panic or reboot.
+- The X300 Ultra chain uses CVE-2026-99491, a wacom HID use-after-free; it can
+  panic the kernel too. Run it once per boot.
 - Use only on your own devices, at your own risk.
 
 ## Sources and license
@@ -513,6 +518,8 @@ installed alongside this one, but settings and history are not migrated.
 - The universal KSU LKM is based on SukiSU Ultra, GPL-3.0.
 - SUSFS guard and Hybrid Mount are GPL-2.0.
 - The CVE-2026-98260 design references the public port by AzirX1337 (MIT).
+- The X300 Ultra CVE-2026-99491 plant is written from the public CVE
+  description and the kernel source; no third-party code is copied into it.
 - The UI uses COUI-Kit (MPL-2.0), and remote execution uses the Shizuku API (Apache-2.0).
 
 ## Community and feedback
