@@ -503,6 +503,8 @@ class MainActivity : ComponentActivity() {
             ExploitKind.UNSUPPORTED
         else if (mapped == ExploitKind.V2562 && !isV2562Device())
             ExploitKind.UNSUPPORTED
+        else if (isExperimentalOnlyKernel() && !BuildConfig.ALLOW_EXPERIMENTAL_PROFILES)
+            ExploitKind.UNSUPPORTED
         else mapped
         exploit = when (resolved) {
             ExploitKind.CVE66118_HYPEROS4 -> resolveHyperOs4Variant()
@@ -3088,6 +3090,10 @@ class MainActivity : ComponentActivity() {
     private fun isXiaomiPortKernel(): Boolean =
         kernelVersion == "6.12.69-android16-6-g586bfab1b9c5-abogki536749445-4k" ||
             kernelVersion == "6.18.21-android17-5-g284297031c53-abogki555938958-4k"
+
+    /** OnePlus 15 / Find X9 Pro share g5fd; gb1d is only the new PMA110 .300 build. */
+    private fun isExperimentalOnlyKernel(): Boolean =
+        kernelVersion == "6.12.69-android16-6-gb1d12d482d76-ab16966461-4k"
 
     private fun hidesOplusOnlyOptions(): Boolean =
         isXiaomiPortKernel() || exploit == ExploitKind.V2562 || exploit == ExploitKind.CVE61258_X300PRO
