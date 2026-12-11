@@ -61,7 +61,7 @@ Logs:
 ## Warning
 
 ```text
-No support is promised.
+This is a test build, not a stable release.
 Do not test on a daily driver.
 Keep a backup and do not wipe it.
 ```
