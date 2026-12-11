@@ -181,8 +181,15 @@ Boot files verified; target=_a
 status success
 ```
 
-The WebUI `Current_x -> Target_y` label can be stale. Trust the log and the
-actual partition hash.
+The WebUI `Current_x -> Target_y` label names the **next OTA target slot**.
+It is not the slot currently being patched. In the observed case:
+
+```text
+Current_a -> Target_b
+```
+
+means the next OTA will target b; the module still patched the active a.
+Trust the flash log (`target=_a`) and the actual partition hash.
 
 Verify the active slot was patched:
 
