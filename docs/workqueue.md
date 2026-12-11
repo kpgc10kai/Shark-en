@@ -265,7 +265,8 @@ None.
 - #139 Xiaomi 17T success report: no action needed; left open.- OP16 guard observation (2026-12-11): `oplus_secure_guard_new` loaded,
   refcnt 0, no oplus kprobe_events/events; loaded but idle on this boot.
 - PMA110 2.6.1 APK hash 048C98DB... unchanged; no device test yet.- Backup helper repo published: https://github.com/kpgc10kai/android-partition-backup
-  (public; by-name backup excluding userdata/cache/sd*, verify, PC pull).## Rules
+  (public; by-name backup excluding userdata/cache/sd*, verify, PC pull).- qc-hawi customloader repo renamed to `qc-hawi-customloader-op16`
+  (English README default, OP16 description/notes).## Rules
 
 - Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
