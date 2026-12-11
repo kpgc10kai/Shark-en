@@ -275,7 +275,10 @@ None.
   is .301, not .152).- 2.6.1 split build: stable (OP15 g5fd, PMA110 gated Unsupported)
   SHA-256 A972E482200D243FF4BB2D24678575ED253593A276BDF2C16C2C7F04132B0996;
   experimental 2.6.1-exp (PMA110 gb1d enabled)
-  SHA-256 55991D23D730B865F4E0AE8DA1176C6CF1B7AB42397288368137D4FD9AB32E18.## Rules
+  SHA-256 55991D23D730B865F4E0AE8DA1176C6CF1B7AB42397288368137D4FD9AB32E18.- #122 OP12 test APK rebuilt from current libk61157.so with `op12-6.1.157`
+  profile: 2.6.1-op12 / 20603, SHA-256
+  EF3764F01B59860726F9E56363A3F52C2BB2750E30CF5DB9EDD9708C28DB98A4.
+  Awaiting 3/3 clean-boot logs; FinaSU selectable; no support promise.## Rules
 
 - Tester-facing comments: request/result only. Put technical analysis in docs/workqueue, not in the Issue.\n- When new evidence changes the ask, update the existing comment or state what changed; never append a contradictory conclusion.\n- Before replying to a device/kernel issue, complete the trace in
   `docs/profile-triage.md` (kernel -> enum -> gate -> runtime result).
