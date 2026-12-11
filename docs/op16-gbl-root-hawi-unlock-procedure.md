@@ -252,12 +252,30 @@ Expected result:
 Done. Reboot for the change to take effect.
 ```
 
-Then:
+Then exit in this order:
 
 ```text
-Back
-Reboot
+BL Tools      -> Back
+Android Tools -> Back
+BDS main menu -> Restart
 ```
+
+Source confirmation:
+
+```text
+BLTools.c:289
+  Items[2] = L"Back";
+
+SuperFbEntries.c:747
+  SfbAppendBuiltIn (Menu, SfbEntryBack, L"Back");
+
+SuperFbEntries.c:706
+  SfbAppendBuiltIn (Menu, SfbEntryRestart, L"Restart");
+```
+
+So the observed `Back`, `Back`, `Restart` sequence is expected: BL Tools
+returns to Android Tools, Android Tools returns to the BDS main menu, and the
+main menu offers Restart.
 
 ## 8. Phase 5: verification
 
