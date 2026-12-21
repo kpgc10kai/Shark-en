@@ -3402,3 +3402,42 @@ a CI pin update, and V2562 device validation; it is not part of PR #178.
   change and no device test/flash.  This new kernel needs its own candidate
   entry and on-device 3/3 validation; prior CPH2649 .202 result was
   incomplete (20624 1/3; 2.6.1 baseline 3 successes + one unexplained timeout).
+
+### CPH2649 .300 candidate branch and builds (2026-12-21 21:34 JST)
+
+- Prepared candidate on **`feat/op13-cph2649-300`** (from main `2fb182d`),
+  not merged into main.  Adds the new kernel
+  `6.6.118-android15-8-gcfe96e1b603c-ab16683816-4k`:
+  - `K66118_plant.c`: `timer_site 0xffffffc080195d6c`,
+    `timer_low21 0x195d6c`, `copy_low21 0xab93c`,
+    `selinux_state 0xffffffc08236a2e0`, `panic_on_warn 0xffffffc08211ae0c`,
+    `root_user 0xffffffc08213f1e0`, `init_user_ns 0xffffffc08213ef50`,
+    `init_ucounts 0xffffffc082140cb0`, `init_groups 0xffffffc082140740`,
+    `K66118_FLAG_RELIABILITY`, explicit `0x820` off_task_cred.
+  - `MainActivity.kt`: new kernel string -> `ExploitKind.CVE66118`.
+  - README + Unreleased: CPH2649 17.0.2.300 profile available, 3/3 pending.
+- Static mitigation check: extracted raw kernel `work_mit/Image` and
+  disassembled `begin_new_exec` (`0xffffffc0803d4de4`).  Call order is
+  `unshare_files 0xffffffc0803d5160` -> `set_mm_exe_file ...5184` ->
+  `exec_task_namespaces ...51f0` -> `posix_cpu_timers_exit ...5208`:
+  **cleanup_first=false**, i.e. the old order.  The early POSIX-timer cleanup
+  mitigation found on CPH2841 .300 is not present here.  Candidate plausible
+  but not proof of exploitability/stability.
+- Native build succeeded with Cargo release, NDK28.2:
+  `libk66118.so` 451,872 bytes SHA-256
+  `17F37539C7135F84176B6770C7B99B139B9BFDDBD11D86BE06B14920C6E08CB4`;
+  contains both old g4127 and new gcfe96 kernel strings.  Pre-change lib
+  backed up at `E:\rootsec_diag\libk66118-pre-op13-cph2649-300.so`
+  (`C14A68F2…D22F`, 451,584).
+- `assembleDebug` succeeded (app-debug.apk, 20604 debug).  `assembleRelease`
+  succeeded with `SHARK_VERSION_CODE=20607`,
+  `SHARK_VERSION_NAME=2.6.4-cph2649-test`:
+  `E:\rootsec_diag\op13-cph2649-ota-300\Shark-en_2.6.4-cph2649-test.apk`
+  (32,802,790 bytes, SHA-256
+  `69752B2C03B9B1BAABC29B1D3A618B36DACDFD8EBF5A63BF3040DEAAC35A35FA`).
+  apksigner V2 verified; certificate SHA-256
+  `6fdce1b179800cc1bd08149642913848b0c2f9db3f51e5daebdc9cd5fdaa9f36`
+  matches the release key used by the prior test build.  Contains new
+  libk66118 + both kernel strings.
+- **No device test, install, or flash was performed.**  This candidate needs
+  on-device 3 clean-boot runs before any support claim or merge to main.
