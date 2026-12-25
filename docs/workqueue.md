@@ -6769,3 +6769,39 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - After06:30: open2 (#246 c8 needs-info,#254 c7 bug), PR1#253 green open.
   Main253aed0 android-build success. gbl_root_hawi d9a0f4b4 unchanged;
   Awesome rotation97935 unchanged. No code change this check.
+
+### 07:10 JST Dec26 Owner: fix Firmware Studio OP16 ARB v8 offset (separate repo)
+
+- Owner screenshot of Firmware Studio (oplus-fw-manager) showed OP16 China
+  PYB11017.0.2.302 ARB index3, OEM metadata37.0. This is the known16-byte
+  early misread: prior OP16 audit found ARB0/OEM4.0 for301 and302.
+- Repo D:\...\default-workspace\oplus-fw-manager (separate git origin
+  kpgc10kai/oplus-fw-manager), main before change f1f8797, clean. Inspected
+  app/src/main/.../utils/ArbParser.kt and PartitionListView.kt. Existing
+  parser read classic oemOffset without validating record; no v8 shift.
+- Reproduced Kotlin-equivalent on real extracted_301/extracted .302
+  xbl_config: hash segment start0x21000,size4056, first header at+4:
+  version8 common24 qti0 oem224 hashtable288. Normal classic offset
+  0x21040 contains (37,0,3,0); +16 at0x21050 contains (4,0,0,0).
+  Cross-checked upstream Bartixxx32/OnePlus-antirollchecker arb_parser.py
+  (v8-aware) and prior tracker_arb_parser.py: correct ARB0 OEM4.0.
+- Fixed ArbParser.kt: keep classic record when plausible
+  (major0..10/minor0..10/arb0..100/reserved0); otherwise scan from
+  classic+16 through oem area bounded by0x400 in16-byte record steps,
+  requiring major1..10 and plausible fields. Throws if none instead of
+  returning arbitrary values. Added ArbParserTest.kt (3 tests: v7 classic
+  wins, v8 shifted metadata, invalid/out-of-range/reserved rejected).
+- Verified real images through actual Kotlin parser via temporary JVM test
+  (then deleted temp test): OP16 .301 and .302 both OEM4.0 ARB0; legacy
+  OP15 xbl_config_CPH2745_16.0.10.601 OEM3.0 ARB0 unchanged. Python survey
+  of20 local xbl_config candidates: v7 outputs retained under fallback logic;
+  one raw b image bad ELF was already unsupported.
+- Local `gradlew.bat :app:testDebugUnitTest :app:assembleDebug` BUILD
+  SUCCESSFUL: total12 tests, 0 failures; ArbParserTest3/3. Debug APKs4 ABIs
+  built; no device install/write. No app version bump/release.
+- Committed and pushed Firmware Studio main: f504239
+  "fix(arb): handle hash-table v8 shifted OEM metadata"
+  (f1f8797..f504239). Repo clean/local=origin. GitHub Actions workflows not
+  found for this repo; rely on local Gradle validation. ARB0 corrects the
+  reader only; it does not by itself prove arbitrary firmware downgrade is
+  accepted (signature/enforcement/device fuse state still separate).
