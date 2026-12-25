@@ -6738,3 +6738,34 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   No code changes in this hour after prior05:30 push. Main d0f3ee5/28278b5
   CI success; current docs commit pending. gbl_root_hawi d9a0f4b4 unchanged;
   Awesome rotation97935 unchanged. #246 no reply.
+
+### 06:30 JST Dec26 #254 fresh logs confirm fallback; #256 is1/3 and closed
+
+- #254 arxeus-x added at21:05:16Z two logs (225346,225021; saved
+  E:\rootsec_diag\issue254) and at21:06:07Z security patch 2026-12-01.
+  225021=2855B sha4597BAAD...: after 22:50:21 selinux plant holds zombie
+  burst hit0 after30002ms, 120s timeout FAIL/-1, no module loaded.
+  225346=10405B sha41EFC36B...: after 22:53:46 reaches late-load using
+  com.sukisu.nova APK direct libksud file=no -> /data/adb/ksu/bin/ksud;
+  full_version v1.0.0-5a0e8dd6@BakaSU(35341/7) again even after reboot.
+  Also one unreclaimed plant/reboot required but RESULT=SUCCESS exit0.
+  Consistent with persistent fallback ksud after reboot, not one-run state.
+- Replied #254 comment8076882954: accepted confirmed info and both logs,
+  removed needs-info. Keep open bug only. No device action; advised reboot
+  and no more attempts. KernelSU3.3.1 verified; Nova untested.
+- #256 AnBui2004 reply8076725567 at21:22 supplied Shark2.6.10/20610,
+  Shizuku-Next14.0.47-next, symptoms lag/system frequently closing all apps
+  after root, and3 logs START01:03:58,01:08:24,01:10:31. Parse: first
+  RESULT=FAIL exit1 page discovery failed; second (explicit power-off retry)
+  FAIL exit-1 fake_euid burst missed/held zombie/120s; third (another
+  power-off retry) SUCCESS exit0 but `ksud not executable or module not
+  loaded`/__INIT_FAILED__/stage incomplete. Thus1/3 not3/3; only success
+  partial init. Screenshot KernelSU Working doesn't establish complete
+  handoff. Saved full reply E:\rootsec_diag\issue256\comment-8076725567.md.
+- Replied comment8076886987 explaining1/3, per-run failures, init incomplete,
+  serious warning symptoms, stop attempts/power-cycle. Redmi Turbo3=g14047
+  untested collision (verified device POCO M8Pro5G), no support/profile/fix.
+  Removed needs-info, closed not_planned. #256 c3.
+- After06:30: open2 (#246 c8 needs-info,#254 c7 bug), PR1#253 green open.
+  Main253aed0 android-build success. gbl_root_hawi d9a0f4b4 unchanged;
+  Awesome rotation97935 unchanged. No code change this check.
