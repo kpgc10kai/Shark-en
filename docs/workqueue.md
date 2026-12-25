@@ -6681,3 +6681,27 @@ No code change made pending a deliberate device-identity rule.
 - At05:00 open issues3→2 (#246 c8, #254c1 after reply), PR1#253 still green
   open. Main87bdcd8 CI success. #246 unchanged no new reply. No code/device
   action.
+
+### 05:30 JST Dec26 #254 clarifications + log header version/backend enhancement
+
+- arxeus-x replied at20:20:21Z and20:25:30Z: Shark-en2.6.10(versionCode20610),
+  backend Shizuku-Next14.0.47-next. States they did not press verify/root
+  after a full reboot; BakaSU is relatively stable for them with a small
+  random-reboot chance and fine after restart. Requests adding
+  versionName/versionCode and privileged backend to the log header.
+- #254 still bug+needs-info (c3): clean-boot status of successful run and
+  security patch not explicitly answered. No further exploit attempts
+  requested; KernelSU verified, SukiSU Nova untested, BakaSU not recommended.
+- Implemented low-risk observability change from that request in app code
+  (unreleased):
+  - HistoryStore.start now emits SHARK_VERSION_NAME=BuildConfig.VERSION_NAME,
+    SHARK_VERSION_CODE=BuildConfig.VERSION_CODE, BACKEND=<label> immediately
+    before START. Existing log parser ignores unknown keys.
+  - MainActivity.runFlow captures PrivService.pick()?.label ?: "none" before
+    HistoryStore.start and passes it; exploit/manager/IO behavior unchanged.
+  - Changed only HistoryStore.kt and MainActivity.kt. Local Windows-Java
+    Gradle wrapper with Android SDK :app:testDebugUnitTest BUILD SUCCESSFUL
+    (NO-SOURCE tests, Kotlin/Java compile passed) and :app:assembleDebug
+    BUILD SUCCESSFUL in7s. No device tests/release/version bump.
+- PR253 unchanged open, green, mergeable; no new comments. #246 no reply.
+  Mainde0baab/android-build success. No other issue activity.

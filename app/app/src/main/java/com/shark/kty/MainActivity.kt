@@ -2839,9 +2839,10 @@ class MainActivity : ComponentActivity() {
         busy = true
         val softReboot = softRebootAfter
         val startedAt = System.currentTimeMillis()
+        val historyBackend = PrivService.pick()?.label ?: "none"
         HistoryStore.start(
             applicationContext, manager.fullLabel, exploit.fullLabel, kernelVersion, deviceModel,
-            Build.MODEL, Build.DEVICE, Build.PRODUCT
+            Build.MODEL, Build.DEVICE, Build.PRODUCT, historyBackend
         )
         lifecycleScope.launch(Dispatchers.IO) {
             var success = false
