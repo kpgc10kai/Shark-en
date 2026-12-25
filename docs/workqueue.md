@@ -6841,3 +6841,27 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   1.0.9-debug. Final release target tag resolves aa49cb8. Not installed/
   device-tested. This build is private prerelease and must be manually
   installed; notifications are deferred until public feed chosen.
+
+### 08:00 JST Dec26 #30 new Global-variant question answered; other patrol state
+
+- New comment8077437797 at2026-12-25T22:00:59Z on closed-completed#30 by
+  alarcondario77-web: POCO M8 Pro5G Global2510EPC8BG flourite,
+  OS4.0.1.0.XPRMIXM Android17 security patch2026-11-01, kernel exact
+  g14047afecd8b-ab16012876, locked/green/not-rooted. Asked whether this
+  exact Global firmware/security patch tested; concerns for native
+  Advanced Textures/Soft Light Glass.
+- Verified original#30 validation target is EEA OS4.0.9.0.XPREUXM
+  (flourite_p_eea), from ports/flourite-61157/README.md. README policy line
+  L14/L158: other regional variants sharing mapped kernel may be tried at
+  own risk, not verified/supported; app resolves by kernel string.
+  Shark-en docs have no test/validation of Advanced Textures/Soft Light
+  Glass. Do not claim safety.
+- Replied English comment8078518966: Global build not verified; same kernel
+  would resolve same profile but only at own risk (crashes/reboots/data
+  loss/unbootable possible); Shark-en does not validate those features, so
+  cannot confirm safe; if attempt then one per clean boot, stop on failure,
+  no flash. #30 remains closed completed, c15→16. No label/reopen.
+- Open issues2 (#246 c8 needs-info,#254 c7 bug), open PR1#253. No new
+  issue/PR. Main6b0545a android-build success. gbl_root_hawi d9a0f4b4
+  behind0/sync success; Awesome rotation64366 unchanged. No code/device
+  action.
