@@ -6628,3 +6628,25 @@ No code change made pending a deliberate device-identity rule.
   Subsequent jobs skipped. Cause not fully investigated; closed PR not
   merged. Main fc72e08 CI success unchanged. No own code/device action.
 - #246 still c8 needs-info no new comment; open PRs0. No new issue.
+
+### 04:00 JST Dec26 PR253 reopened with green checks; pin mismatch cause identified
+
+- PR253 reopened by author at18:49:15Z (timeline), force-pushed head
+  27c6954d (2 commits) at18:56Z. Base main6900ecb. Changed3 files +63/-3:
+  README.md, docs/v2502w-17.1.13.26-compatibility.md, and
+  .github/workflows/runner-build.yml. Checks all pass: apk-lib/rust-runners
+  run51832633154 and android-build/assemble-debug run51832633162.
+- Pin diff old C3CAAD95... ->5283F696... in workflow. Verification: main's
+  current libk61269.so raw hash is already5283F696... (448336 bytes).
+  Git history shows7ce1d59 (2026-12-24 15:32JST "enable trace-buffer growth
+  for K61269 legacy runner") changed lib447240->448336 and source/docs but
+  did not update runner-build pin. Before7ce1d59 it was C3CAAD95... Thus
+  PR253's pin change matches existing main binary and fixes stale CI pin;
+  PR does not add a new lib binary. Still review/merge decision belongs owner;
+  we did not comment/merge/close. PR has only docs/pin change, no exploit code.
+- Author body says17.1.13.26 W10 kernel Image byte-identical17.1.13.12;
+  13 constants/symbol tables verified; local debug2.6.10 first clean boot
+  success FinaSU1/1, full log private gist; asks if3/3 needed. Not validated
+  by us, no merge. Open PR1, open issue1 (#246 c8).
+- gbl_root_hawi d9a0f4b4 unchanged/behind0; Awesome rotation90329 unchanged.
+  Main6900ecb android-build success; no device action.
