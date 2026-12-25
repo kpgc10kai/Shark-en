@@ -6865,3 +6865,28 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   issue/PR. Main6b0545a android-build success. gbl_root_hawi d9a0f4b4
   behind0/sync success; Awesome rotation64366 unchanged. No code/device
   action.
+
+### 08:30 JST Dec26 own-side: #254 C-payload APK extraction gap found
+
+- No new issue/PR comments after23:00Z. Open#246 c8 needs-info,#254 c7 bug;
+  PR#253 open. Main8d50b41 android-build success. No code/device writes.
+- Investigated #254 root cause further. Submitted logs show selected manager
+  com.sukisu.nova; extracted native path .../lib/arm64/libksud.so file=no,
+  then selected=/data/adb/ksu/bin/ksud and late-load reports
+  full_version v1.0.0-5a0e8dd6@BakaSU. This is consistent with a stale
+  binary from another manager, not proof that Nova provides no ksud.
+- Source finding: experiments/ic-timer-lpe/core/timer98260.c write_ksu_script
+  (~L1184-1238) only checks extracted manager lib via dirname(APK)/lib/arm64
+  and a find, then immediately falls back to /data/adb. It does not extract
+  libksud.so from the selected APK. The separate shell helper
+  experiments/ic-timer-lpe/apk-gradle/app/src/main/assets/ksu_handoff.sh
+  already has an unzip -p APK fallback (~L159-164), but this C timer path
+  did not use it. A candidate fix is to try the selected manager's base and
+  split APK entries (prefer current package, never another manager's
+  /data/adb file) before any fallback. Not implemented: source/build tree
+  is untracked in experiments/, binary rebuild and real-device validation
+  would be needed. No fix/promise posted to #254.
+- Potential extra gap: pm path output is truncated with head -1; App Bundle
+  split APKs may carry libksud.so. This is a hypothesis for the next test,
+  not established on the user's exact Nova APK. No external input requested
+  yet; needs safe implementation review before a tester build.
