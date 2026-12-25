@@ -6612,3 +6612,19 @@ No code change made pending a deliberate device-identity rule.
   comment8062320677. Open issue returns to1 (#246), open PR0.
 - Main1bb651b CI success; #246 remains c8 needs-info with no new reply.
   No device action/code change.
+
+### 03:30 JST Dec26 PR253 vivo compatibility docs closed by author after apk-lib failure
+
+- At03:30 own-side check latest runs showed head8a3a520 runner-build failure.
+  Not main: git fetch/log confirms local and origin main stillfc72e08. PR253
+  from fork HieuTrungMc head feat/v2502w-1711326; closed unmerged by author
+  at2026-12-25T18:23:59Z (03:23 JST), comments "my agent is being naughty...
+  close this one and reopen when all required files and checks succeed".
+- PR253 title docs: record vivo X300Pro17.1.13.26 compatibility; 1 commit,
+  4 files, +209/-1, docs/README/evidence only. CI run51828313412
+  pull_request: runner-build rust-runners SUCCESS; arm64 apk-lib FAILURE at
+  "Verify CVE61269 legacy source, pins and kernel routing": sha256sum
+  computed mismatch for pinned app/.../libk61269.so C3CAAD95...
+  Subsequent jobs skipped. Cause not fully investigated; closed PR not
+  merged. Main fc72e08 CI success unchanged. No own code/device action.
+- #246 still c8 needs-info no new comment; open PRs0. No new issue.
