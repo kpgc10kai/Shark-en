@@ -6650,3 +6650,34 @@ No code change made pending a deliberate device-identity rule.
   by us, no merge. Open PR1, open issue1 (#246 c8).
 - gbl_root_hawi d9a0f4b4 unchanged/behind0; Awesome rotation90329 unchanged.
   Main6900ecb android-build success; no device action.
+
+### 05:00 JST Dec26 new #254 OnePlus12 manager mismatch bug, #255 Realme16 request closed
+
+- New **#254** by arxeus-x at19:35:07Z: OnePlus12 CPH2573, build
+  CPH2573_17.0.2.300(EX01), kernel6.1.157-android14-11-o-g8d67660c4543
+  (mapped profile; README says4/4 with KernelSU3.3.1, BakaSU not validated
+ 5/9 not recommended, SukiSU Nova untested choice). Selected SukiSU Nova
+  v3.0.0(35000-6), first run RESULT=SUCCESS/EXIT0 but loaded BakaSU
+  v1.0.0-5a0e8dd6(35341/7); Nova showedNot installed, BakaSU Working.
+  Subsequent verify/root without reboot FAIL exit1 page discovery failed.
+- Downloaded both logs+screenshots to E:\rootsec_diag\issue254.
+  Success log hash53E250E0...; failure11D3D3EA...; screenshots
+  A4BBF422.../C6D071E5.... In success log: MANAGER=SukiSU Nova,
+  pkg=com.sukisu.nova, direct APK libksud.so file=no, selected=
+  /data/adb/ksu/bin/ksud, ksud1.0.0 uapi7, then after late-load debug
+  full_version v1.0.0-5a0e8dd6@BakaSU, version35341. find_ksud() main.rs
+  L456-514 only uses APK ksud if found; else falls back first executable
+  /data/adb/ksu/bin/ksud then/data/adb/ksud with source data-adb. This
+  explains wrong driver; whether stale BakaSU file or Nova3.0.0 package
+  layout remains unproven. New bug report for existing family, not new device.
+- Replied English comment8075207740 explaining fallback evidence, screenshot/
+  log corroboration; asked versionName/versionCode, backend, securitypatch
+  and clean-boot (poweroff/on vs reboot) confirmation; no further exploit,
+  stop/reboot. Added bug,needs-info. No fix/support promise.
+- New **#255** by max15k54321-del at19:45:38Z Realme16 5G RMX5171 kernel
+  6.18.21-android17-5-o-g7ce1be52d785-4k, added details/screenshot in c3.
+  New-device request; closed not_planned with short policy notice c4
+  (comment8075192881 at20:00:27Z), no extra labels/promise.
+- At05:00 open issues3→2 (#246 c8, #254c1 after reply), PR1#253 still green
+  open. Main87bdcd8 CI success. #246 unchanged no new reply. No code/device
+  action.
