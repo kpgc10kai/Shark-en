@@ -6705,3 +6705,10 @@ No code change made pending a deliberate device-identity rule.
     BUILD SUCCESSFUL in7s. No device tests/release/version bump.
 - PR253 unchanged open, green, mergeable; no new comments. #246 no reply.
   Mainde0baab/android-build success. No other issue activity.
+
+Follow-up: pushed main28278b5 (`feat(log): include app version and backend
+in run history header`; 3 files incl workqueue). Comment8075811865 on #254
+notified arxeus-x of SHARK_VERSION_NAME/CODE/BACKEND fields, local build
+success, not yet released, and that fallback bug remains open. #254 c4,
+labels bug,needs-info. CI run51844163816 on28278b5 completed success
+(android-build/assemble-debug). No device tests or release.
