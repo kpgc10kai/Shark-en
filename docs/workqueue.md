@@ -6805,3 +6805,39 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   found for this repo; rely on local Gradle validation. ARB0 corrects the
   reader only; it does not by itself prove arbitrary firmware downgrade is
   accepted (signature/enforcement/device fuse state still separate).
+
+### 07:20 JST Dec26 Firmware Studio About/version + update notification decision
+
+- Owner asked to replace Author/Version/GitHub About entries with kpgc10kai
+  information and Firmware Studio's actual version, and requested app update
+  notifications. Implemented AboutInfoDialog: Author kpgc10kai (opens GitHub
+  profile), GitHub https://github.com/kpgc10kai/oplus-fw-manager, Version
+  from BuildConfig.VERSION_NAME/CODE. Enabled buildFeatures.buildConfig.
+  Bumped app versionName1.0.8→1.0.9, versionCode9→10 (actual debug build:
+  1.0.9-debug(10), package com.houvven.oplusupdater.debug).
+- Initial implementation commit919762b added GitHub Releases update checker:
+  WorkManager every6h, unauthenticated GitHub API list + update.json asset,
+  compare packageName/versionCode, Android notification only opens release
+  URL (no auto-download), SharedPrefs dedupe. Unit tests passed (16 total).
+  Built 4 ABIs and created private prerelease v1.0.9-debug.
+- Verification found blocker: kpgc10kai/oplus-fw-manager is **private**.
+  Unauthenticated api.github.com/repos/.../releases returns404 and direct
+  release asset URL returns404. Owner asked via question and chose **保留
+  (hold notifications)**; did not make repo public, no token embedded.
+- Removed AppUpdateWorker/AppUpdateModels/AppUpdateLogicTest, its schedule
+  call, and README update-notifier docs; kept About/version/BuildConfig/ARB.
+  Commit aa49cb8 "revert: defer app update notifications until a public
+  feed is available", pushed main f504239→919762b→aa49cb8.
+- Deleted superseded private release/tag v1.0.9-debug then recreated it at
+  commit aa49cb8. Final prerelease assets: 4 ABI APKs + SHA256SUMS (no
+  update.json), title "Firmware Studio 1.0.9-debug (OP16 ARB fix, About
+  branding)", notes explicitly state update notifications not included.
+  Debug signing cert SHA25628ce0679...19c5 same as prior v1.0.8-debug.4.
+  Final arm64 APK SHA9d0ffc53...e170b3; other hashes in release SHA256SUMS.
+- Final local validation after revert: Gradle unit tests12/12, debug APK
+  build success; APK no AppUpdateWorker/AppUpdateLogic/update.json strings;
+  DEX contains kpgc10kai/new URL and no old Houvven/chlink strings.
+  Version aapt: com.houvven.oplusupdater.debug versionCode10 versionName
+  1.0.9-debug. Final release target tag resolves aa49cb8. Not installed/
+  device-tested. This build is private prerelease and must be manually
+  installed; notifications are deferred until public feed chosen.
