@@ -6712,3 +6712,29 @@ notified arxeus-x of SHARK_VERSION_NAME/CODE/BACKEND fields, local build
 success, not yet released, and that fallback bug remains open. #254 c4,
 labels bug,needs-info. CI run51844163816 on28278b5 completed success
 (android-build/assemble-debug). No device tests or release.
+
+### 06:00 JST Dec26 new #256 Redmi Turbo3 "3/3" report needs-info
+
+- New issue#256 by AnBui2004 at21:00:00Z: "Xiaomi Redmi Turbo3 success
+  report3/3". Body has one screenshot and ONE log, not three. Shark2.6.10,
+  Android17, HyperOS4.0.3.0, kernel6.1.157...g14047afecd8b-ab16012876,
+  MANAGER=KernelSU, EXPLOIT=...flourite, model24069RA21C/device peridot.
+  Screenshot KernelSU3.3.2(32767-7) Custom LKM, Working[Jailbreak mode],
+  SEAndroid Enforcing; SHA256 B843D490... downloaded to issue256/shot.jpg.
+- Log has RESULT=SUCCESS/EXIT0/DURATION20173ms/KSU_LOADED/module loaded
+  AND simultaneously `ksud not executable or module not loaded`,
+  `__INIT_FAILED__`, `stage incomplete: init stage failed`. Only one START.
+  Author notes performance noticeably unstable but no specifics. README
+  verifies g14047... for POCO M8Pro5G(flourite); Redmi Turbo3 is untested
+  collision at own risk, not verified-device addition.
+- Replied English comment8076323118: thank, note1 log not3 and init-failed
+  contradiction, request versionName/versionCode, manager/backend, all3
+  complete logs from separate full poweroff/on boots (whether init failure
+  all3), define instability. No more than one attempt/clean boot, no support/
+  fix promise. Added needs-info only. c1, open. New issue not new-device
+  support request (success report on untested collision), so not closed.
+- At06:00: open3 (#246 c8,#254 c4,#256 c1), PR1#253 unchanged green.
+  Comments in hour #254 c3→4 owner log update, #256 owner comment1.
+  No code changes in this hour after prior05:30 push. Main d0f3ee5/28278b5
+  CI success; current docs commit pending. gbl_root_hawi d9a0f4b4 unchanged;
+  Awesome rotation97935 unchanged. #246 no reply.
