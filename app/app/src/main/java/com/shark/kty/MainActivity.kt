@@ -2453,6 +2453,9 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun requestRootRun() {
+        // A confirmation dialog can outlive the busy-state check on the
+        // primary button. Do not open another run request while one is live.
+        if (busy) return
         val untestedManager = isUntestedManagerSelection()
         if (exploit == ExploitKind.UNSUPPORTED || (!untestedProfile && !untestedManager)) {
             runFlow()
@@ -2836,6 +2839,10 @@ class MainActivity : ComponentActivity() {
         "$nativeDir/${if (manager == ManagerKind.KERNELSU) verifiedLib else managerLib}"
 
     private fun runFlow() {
+        // Enforce one in-flight flow even if a click/confirmation is delivered
+        // twice. The native runner is single-shot per boot; duplicate launches
+        // can repeat a failed plant without the user intending to retry.
+        if (busy) return
         busy = true
         val softReboot = softRebootAfter
         val startedAt = System.currentTimeMillis()
