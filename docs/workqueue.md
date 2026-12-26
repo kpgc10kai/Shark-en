@@ -6890,3 +6890,26 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   split APKs may carry libksud.so. This is a hypothesis for the next test,
   not established on the user's exact Nova APK. No external input requested
   yet; needs safe implementation review before a tester build.
+
+### 09:00 JST Dec26 patrol: no new activity; migration decision on hold
+
+- Time base: previous08:00 patrol report; checked open issue/PR, comments
+  since23:00:34Z (owner's#30 reply at23:00:33Z was already reported08:00),
+  PR reviews/comments, changed items, CI.
+- Open issues2 (#246 c8 needs-info, updated2026-12-25T06:00:27Z;
+  #254 c7 bug, updated2026-12-25T21:30:41Z), open PR1 #253. New comments
+  after08:00 report: 0; reviews/review comments:0; new issue/PR/close:0.
+  #246 last comment age <48h; no close action. #254 remains bug, no reply.
+- Main before this docs commit0c2ebac: android-build run51864639028 success.
+- gbl_root_hawi upstream d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff unchanged,
+  release1.1.28, fork c135862b95d887492ba6b6fcb81ca51ea418195e behind0;
+  latest Sync upstream run51772332708 success, no new work.
+- Awesome rotation CVE-2026-90329: upstream main
+  2df5cd3dca13972c99a0c626d9faf0b8417527c6 (2026-12-16T08:06:30Z, merge
+  standardize README/docs), fork main identical, no releases/open PR/open
+  issues; no new delta. Existing MPL-2.0 review entry remains.
+- Owner considered making an English fork of AwesomeHyper/Shark
+  (separate public refactor repo, app id com.shark.kty, version2.6.35/138,
+  single product line) and archiving Shark-en. After discussing risks
+  (no device regression yet, GPL/NOTICE, open #246/#254/PR#253 freeze),
+  owner decided **hold**. No repo renamed, created, archived or migrated.
