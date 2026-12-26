@@ -7196,3 +7196,21 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   trivial fix. No implementation/ETA promise; no device test.
 - Main eca2e52 android-build was green; this docs commit later. No code
   changed in this check.
+
+### 20:00 JST Dec26 patrol: #260 closed; no new incoming comments
+
+- Scope previous19:00 report through20:00. Open issues4: #246 c8 needs-info,
+  #254 c7 bug, #257 c3 no label, #258 c1 enhancement; open PR1#253; total
+  open-issue comments19. New comments in period only owner triage comments
+  already recorded19:30: #260 comment8090823671 and #258 comment8090298548.
+  No new reporter comments, reviews or review comments.
+- #260 Redmi Note14 5G new-device request: closed not_planned with
+  wontfix+device-request labels and one short English comment; verified
+  closed/locked,c1. #258 remains open enhancement c1 (no implementation).
+  #256 updated at10:23:34Z only because original reporter AnBui2004 renamed
+  own title from "...3/3" to "...1/3"; closed/not_planned,c3 unchanged,
+  consistent with earlier correction. #259 stays closed duplicate.
+- Maina5c5092 android-build run51934987358 success. gbl_root_hawi
+  d9a0f4b4/release1.1.28/fork behind0 unchanged; latest Sync run
+  51932940042 success. Awesome rotation CVE-2026-80521 upstream/fork
+  769eb8d1 unchanged; no release/open PR/open issue. No code/device action.
