@@ -7109,3 +7109,22 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - gbl_root_hawi d9a0f4b4 release1.1.28 behind0, Sync success, unchanged.
   Awesome rotation CVE-2026-80770 upstream/fork3723b01d unchanged; no
   release/open PR/open issue. No code/device action.
+
+### 17:30 JST Dec26 own-side: single-flight guard for duplicate root flow
+
+- No new comments/issue/PR activity at start. Following #257 reporter's
+  automatic duplicate-launch report and16:30 code finding, added two busy
+  guards in app/app/src/main/java/com/shark/kty/MainActivity.kt:
+  requestRootRun() returns if busy before opening an untested-profile
+  confirmation dialog; runFlow() returns if busy before setting busy=true.
+  This prevents re-entrant calls from a click/confirmation delivered twice.
+  Normal single invocation remains unchanged. Not a confirmed fix for #257
+  (two launches24s apart, automatic trigger not reproduced); no device test.
+- Commit f9a93fc "fix: prevent duplicate in-flight root flow launches"
+  pushed to main (7e8b5af..f9a93fc). Local validation via WSL Gradle9.7.1
+  Linux SDK /opt/android-sdk + OpenJDK21: `:app:assembleDebug` and Kotlin
+  compile succeeded with `-Pkotlin.incremental=false` because the existing
+  Windows incremental cache uses Windows paths; `testDebugUnitTest` was
+  NO-SOURCE in this checkout. First attempts failed before compile due
+  WSL JAVA_HOME/BuildTools/aapt and path-cache environment issues, not code.
+  No APK installed; no release; CI result for f9a93fc not yet checked here.
