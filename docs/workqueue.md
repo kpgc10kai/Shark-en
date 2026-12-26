@@ -6988,3 +6988,15 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   this state. Need actual Dec13 build source/toolchain provenance or an
   authorized decision to deliberately rebase on a reviewed newer source;
   no external tester input is needed for provenance investigation.
+
+### 12:00 JST Dec26 patrol: no changes
+
+- Checked from previous11:00 report. Open issues2 (#246 c8 needs-info;
+  #254 c7 bug), PR1#253, open issue comments total15. No new comments,
+  reviews/review comments, changed issues/PRs, or closes. #246's last
+  comment2026-12-25T06:00:27Z is ~21h ago,48h threshold not met.
+- Main8e832a7 android-build run51884418686 success.
+- gbl_root_hawi upstream d9a0f4b4 release1.1.28, fork behind0, latest Sync
+  upstream success; unchanged. Awesome rotation CVE-2026-80770:
+  upstream/fork main3723b01d73310740cb4fc3b071fbeb082f5b72be unchanged;
+  no releases/open PRs/open issues. No code/device action.
