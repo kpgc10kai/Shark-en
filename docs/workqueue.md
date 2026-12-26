@@ -6925,3 +6925,25 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   unchanged. Awesome rotation CVE-2026-80521: upstream/fork main
   769eb8d16f2ca02220d78a65644235ff46f591ec, no releases/open PRs/open issues
   delta. No code or device action.
+
+### 10:30 JST Dec26 own-side: #254 patch blocked by non-reproducible k61157 baseline
+
+- No new comments/issue/PR activity. Open#246 c8 needs-info,#254 c7 bug,
+  PR#253 open; own-side candidate still APK libksud extraction for #254.
+- Confirmed affected #254 route is ExploitKind.CVE61157 (label
+  "CVE-2026-98260-6.1.157") -> app/app/src/main/jniLibs/arm64-v8a/
+  libk61157.so. Packaged size2,579,856, SHA-256
+  335312E8B67E2EA07CCC7F6C5E0DF7C234B0C2AB0D42C3B2C13CE1008AD9D047.
+- Attempted baseline-only rebuild from untracked
+  experiments/ic-timer-lpe/core/timer98260.c (SHA/size source not yet
+  recorded), ic_syms.c with NDK27.0.12077973 aarch64-linux-android29-clang
+  -O2 -static -pthread -DIC_PROFILE_OP12_61157 -DIC_SYMS_HAVE_ZLIB -lz.
+  Build succeeded, temp output E:\rootsec_diag\shark-k61157-baseline-rebuild.so
+  2,454,960 bytes, SHA-256
+  BD8324EAA709CE299CE9A183C630B5C357B8FBA86AAB879A5C8FC4D46A4E6B07.
+  It does NOT match packaged libk61157.so (same size/hash check failed).
+- Therefore did not edit source, did not replace any native lib, did not
+  build/install APK. Candidate fix cannot be attributed to released binary
+  until exact source snapshot/compiler that reproduces current lib is found.
+  Next prerequisite: recover that build provenance or deliberately rebase
+  only after review; no device test. No #254 reply posted (no fix/promise).
