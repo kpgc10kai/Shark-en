@@ -7082,3 +7082,18 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - gbl_root_hawi d9a0f4b4/release1.1.28/fork behind0 unchanged; Sync success.
   Awesome rotation CVE-2026-97935 upstream/fork e42795d unchanged, no
   releases/open PRs/open issues. No code/device action.
+
+### 16:30 JST Dec26 own-side: #257 automatic double-launch investigation
+
+- No new comments/issue/PR activity. Checked MainActivity.kt root button:
+  PrimaryActionCard uses clickable(enabled = !busy) and calls requestRootRun
+  when authorized; requestRootRun opens an untested-profile AlertDialog
+  whose positive button calls runFlow. runFlow sets busy=true synchronously
+  before launching its IO coroutine. But busy is only set after a positive
+  dialog callback; requestRootRun has no guard and the dialog is not gated
+  by a separate in-flight flag. So stacked/re-entrant confirmations are a
+  plausible cause of duplicate runFlow launches, but this is NOT proven for
+  #257 (two Starting lines24s apart, reporter says one tap/engine automatic).
+  No auto-retry loop was found around runFlow. No code changed; candidate
+  hardening is an early busy guard at runFlow/requestRootRun plus single
+  confirmation dialog state, requiring tests and a reviewed build.
