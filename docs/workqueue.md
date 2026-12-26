@@ -7127,4 +7127,5 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   Windows incremental cache uses Windows paths; `testDebugUnitTest` was
   NO-SOURCE in this checkout. First attempts failed before compile due
   WSL JAVA_HOME/BuildTools/aapt and path-cache environment issues, not code.
-  No APK installed; no release; CI result for f9a93fc not yet checked here.
+  No APK installed; no release. android-build CI run51922331971 for f9a93fc
+  completed success (checked after push).
