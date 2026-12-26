@@ -7000,3 +7000,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   upstream success; unchanged. Awesome rotation CVE-2026-80770:
   upstream/fork main3723b01d73310740cb4fc3b071fbeb082f5b72be unchanged;
   no releases/open PRs/open issues. No code/device action.
+
+### 13:00 JST Dec26 patrol: new iQOO15 report #257 triaged needs-info
+
+- Checked after12:00 report through13:00. New issue **#257** created
+  2026-12-26T03:38:25Z by cikenganer7-hub, title "[Bug/Support] iQOO 15
+  (I2501_RU, Android 17) - FAIL=cred (exit=13) on 6.12.58". Before triage
+  open issues2→3; total issue comments15→16 after reply; open PR1#253,
+  reviews/review comments0, no closes.
+- #257 body: iQOO15 I2501_RU, OriginOS7/Android17, firmware
+  CP2A.260605.016_V000L1, kernel
+  6.12.58-android16-6-ga0924fec0959-ab16880834-4k. Attached log (downloaded
+  E:\rootsec_diag\issue257\shark-en-live-log-1798255526297.txt,3092B, SHA
+  907CE8B3375219636DA96C299F3396C795B445B613046D2E8B6AF8DB26306FA3)
+  has CVE-2026-99491-6.12.58 vivo ENGINE=v2562 MANAGER=next,
+  SOURCE=manager-apk, ksud3.4.2 uapi5, two attempts at12:19:31/12:19:55
+  both BOOT_REASON=reboot,user_choose, enforce0 then agent cred0/FAIL=cred
+  exit13, module not loaded. No Shark version header, no ro.product
+  device/model/fingerprint, no clean-boot confirmation. Not a valid 3/3 test.
+- README L209/ports/v2562: ga0924fec0959 is verified7/7 app-driven cold
+  boots on vivo X300 Ultra V2562 only; non-V2562 sharing this release is
+  unverified self-risk. Prior#26 iQOO15 (different kernel) remains closed
+  unsupported. #257 is an existing bug/support report, not a new-device
+  request; did not close. Added needs-info only, no bug label.
+- Replied English comment8084053161: log manager/backend recognized;
+  kernel matches V2562 X300 Ultra not iQOO15, which remains unsupported;
+  do not keep retrying, app warning applies; two attempts24s apart same
+  boot, second not independent clean boot; stop/reboot. Requested app
+  versionName/versionCode, exact ro.product.device/model/fingerprint, and
+  whether first attempt followed full power-off/on; no fix/support promise.
+- Other state: #246 c8 needs-info; #254 c7 bug; mainbe93257 android-build
+  run51887414520 success. gbl_root_hawi d9a0f4b4/release1.1.28 behind0
+  unchanged; Sync success. Awesome rotation64366 upstream/fork
+  8e31de08... unchanged, no release/open PR/open issue. No device action.
