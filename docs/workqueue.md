@@ -6967,3 +6967,24 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
 - Corrected stale baseline-table row in docs/awesomehyper-cve-review.md from
   f648b144 to e42795d/2026-12-24T22:01:16Z. Narrative section already
   recorded the07:30 update. No code or device action.
+
+### 11:30 JST Dec26 own-side: k61157 source provenance still missing
+
+- No new issue/PR comments; open#246 c8 needs-info,#254 c7 bug, PR#253.
+- Continued #254 prerequisite. Packaged libk61157.so (SHA335312E8..., size
+  2579856, source file timestamp2026-12-13T03:03:26) matches build copies in
+  E:\rootsec_diag\op12-ota-300\Shark-worktree. That worktree is a checkout
+  at9cf206b with only lkm/susfs4ksu-lkm/kernel/sus_path.c modified; it
+  contains no experiments untracked source and is the same binary copy.
+- Only one timer98260.c snapshot exists in workspace/E:drives:
+  Shark/experiments/ic-timer-lpe/core/timer98260.c, length142544,
+  mtime2026-12-23T22:36:08, SHA256
+  3D1A05212C391BB1840DAFD3E9F2B111F0F7FD98407A9F88E9E72286F5683FD4.
+  profiles.h SHA256 1D9FB4E4ED1EA8EDDE4A92FA32B4C754517B741ACDD7A4919998FD0BF3843FAD,
+  ic_syms.c 0C06D2081B2999B766A3AFE750E03CA60218C7C6B72974530CDF5B9CE941ED79.
+  A Dec26 baseline build from these outputs 2,454,960 bytes/BD8324EA..., not
+  the packaged2,579,856/335312E8...; a12/13 source snapshot was not found.
+- I did not edit source or replace lib/APK. No safe #254 patch possible from
+  this state. Need actual Dec13 build source/toolchain provenance or an
+  authorized decision to deliberately rebase on a reviewed newer source;
+  no external tester input is needed for provenance investigation.
