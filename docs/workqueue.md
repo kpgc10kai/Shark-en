@@ -7045,3 +7045,28 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   unchanged. Awesome rotation CVE-2026-90329 upstream/fork
   2df5cd3dca13972c99a0c626d9faf0b8417527c6 unchanged; no releases/open
   PRs/open issues. No code/device action.
+
+### 15:00 JST Dec26 patrol: #257 reporter replied; needs-info removed, correction posted
+
+- Checked from14:00 report through15:00. Open issues3,PR#253; total issue
+  comments17 before reply. New comment only: cikenganer7-hub on #257 at
+  2026-12-26T05:36:23Z (comment8085683530). #246 c8 needs-info remains,
+  last comment24h old; #257 was c1 needs-info before reply. Reviews/review
+  comments0; no other issue/PR changes/closes. Mainb192f2c android-build
+  success. gbl_root_hawi d9a0f4b4 release1.1.28 behind0 unchanged; Awesome
+  rotation80521 upstream/fork769eb8d unchanged, no release/open PR/issues.
+- #257 reply: after rebooting as requested, will not retry. Shark-en
+  version2.6.10 (20610); ro.product.device I2501_RU, ro.product.model
+  I2501, fingerprint
+  iQOO/I2501_RU/I2501:17/CP2A.260605.016_V000L1/261202002818:user/release-keys.
+  Says first tap at12:19:31 was right after fresh reboot; only pressed
+  One-click once; engine automatically generated both launches.
+- Corrected prior own comment8084053161 (append correction) to remove the
+  mistaken implication of manual retry; first launch is only intentional
+  attempt, second still not independent clean-boot sample. Posted new reply
+  comment8086103137 acknowledging details and no further tests requested.
+  Removed needs-info; issue remains open with no label as an unsupported
+  iQOO15/V2562 kernel collision. Not closed under bug-report policy; no
+  fix/support promised, no device test. Reporter's claim of automatic
+  duplicate launch remains uninvestigated (app runFlow search found no
+  retry loop, but this is not proven absent). No code change.
