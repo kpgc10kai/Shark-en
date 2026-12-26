@@ -7097,3 +7097,15 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   No auto-retry loop was found around runFlow. No code changed; candidate
   hardening is an early busy guard at runFlow/requestRootRun plus single
   confirmation dialog state, requiring tests and a reviewed build.
+
+### 17:00 JST Dec26 patrol: no changes
+
+- Checked from previous16:00 report. Open issues3 (#246 c8 needs-info,
+  #254 c7 bug, #257 c3 no label); open PR253; issue comments total18.
+  No new comments/reviews/review comments or issue/PR changes/closes after
+  the already-recorded #257 exchange. #246 last comment remains24-25h old;
+  #257 last comment06:01:19Z (~1h). No48h close action.
+- Main4c3592c android-build run51915757433 success.
+- gbl_root_hawi d9a0f4b4 release1.1.28 behind0, Sync success, unchanged.
+  Awesome rotation CVE-2026-80770 upstream/fork3723b01d unchanged; no
+  release/open PR/open issue. No code/device action.
