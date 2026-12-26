@@ -6947,3 +6947,23 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   until exact source snapshot/compiler that reproduces current lib is found.
   Next prerequisite: recover that build provenance or deliberately rebase
   only after review; no device test. No #254 reply posted (no fix/promise).
+
+### 11:00 JST Dec26 patrol: no new issues; corrected stale CVE-97935 baseline row
+
+- Checked against previous10:00 report. Open issues2 (#246 c8 needs-info;
+  #254 c7 bug), PR1#253 open; issue comments total15. No new comments,
+  reviews/review comments, changed issues/PRs, or closes. #246 last comment
+  remains2026-12-25T06:00:27Z (about20h ago;48h threshold unmet).
+- Main5e6d10a android-build run51877841814 success.
+- gbl_root_hawi upstream d9a0f4b4 release1.1.28, fork c135862b behind0,
+  latest Sync upstream success; unchanged.
+- Awesome rotation CVE-2026-97935: upstream/fork main both
+  e42795d4682428426a4003445f7d36231026a26d. This was already found, synced,
+  and recorded at07:30 Dec25 (PR#1 merge8d37c53/a9f78a7 then docs
+  e42795d); it is NOT a new update. No upstream release, open PR or open
+  issue. No new kernel profile/validation beyond already-recorded docs
+  corrections. Assessment stays P2 research/possible OP16 fallback,
+  GPL-2.0-only, not imported; fork identical.
+- Corrected stale baseline-table row in docs/awesomehyper-cve-review.md from
+  f648b144 to e42795d/2026-12-24T22:01:16Z. Narrative section already
+  recorded the07:30 update. No code or device action.
