@@ -7171,3 +7171,28 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   issues/Lock workflow. gbl_root_hawi d9a0f4b4/release1.1.28 behind0
   unchanged, Sync success. Awesome rotation CVE-2026-90329 upstream/fork
   2df5cd3d unchanged, no release/open PR/open issue. No device action.
+
+### 19:30 JST Dec26 own-side: #260 new-device request closed; #258 feasibility review
+
+- New issue **#260** at10:14:24Z by12muktar: "Redmi Note 14 5g support
+  required"; asks whether another profile works or future support. This is
+  a new-device support request, not an existing bug. Search showed no
+  separate active Redmi Note14 5G issue. Did not ask for info: posted one
+  short English comment8090823671 citing README ("New device support
+  requests are closed... No support promised; do not use another device's
+  profile"), added device-request+wontfix, closed not_planned.
+  Verified #260 closed/not_planned,c1. Open after action: #246 c8,#254 c7,
+  #257 c3,#258 c1; PR#253; no other new comments/reviews.
+- Reviewed #258 feasibility only (no edit). WirelessAdb.kt has in-memory
+  host/port/key and per-command fresh connections; AdbKey is persisted via
+  PreferenceAdbKeyStore but connection port/pairing state is not persisted.
+  MainActivity.startWirelessAdbPairing always starts AdbPairingService and
+  opens settings; WirelessAdb.connect only receives a pairing port from the
+  incoming intent ("adb_pairing_port"). To reduce prompts safely we would
+  need persist a verified connection endpoint and try reconnect/check
+  before starting pairing, falling back to the current prompt on failure.
+  Wireless debugging ports are transient and pairing codes are ephemeral;
+  no blind persistence of pair codes. Needs design/security review, not a
+  trivial fix. No implementation/ETA promise; no device test.
+- Main eca2e52 android-build was green; this docs commit later. No code
+  changed in this check.
