@@ -10565,6 +10565,66 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 08:00 JST Jan2 2027 patrol: out-of-scope V2562 PR#288 closed wontfix
+
+- Read cutoff07:00:15-08:00:15 JST; patrol triage actions completed
+  around08:01:20-08:01:31 JST. Current open Issue0. Current open PR1
+  (#253 c4,needs-info,reviews0,reviewcomments0,comments4,MERGEABLE/CLEAN,
+  unchanged). Period: new Issues0; new PR1 (#288); new external comments0;
+  our comment1 on#288; reviewcomments0;reviews0; PR#288 closed/unmerged.
+- New PR#288 `docs: record vivo X300 Ultra 17.1.8.1 (V2562) 6.12.81
+  cold-boot campaign` by FIRST_TIME_CONTRIBUTOR acaN, created22:51:10Z
+  updated22:53:33Z, head acaN:v2562-campaign-doc e3ff925796dc...,
+  base5cdfddd. c0,reviews0,labels none,draft false,mergeable true/
+  unstable. Changed only3 docs files: new docs/v2562-17.1.8.1-manager-
+  coldboot.md +125 and2 screenshots under docs/evidence/v2562-17.1.8.1/;
+  no source/profile/runner change. PR body describes a campaign by a
+  personal fork (`acaN/Shark-en`, branch v2562-17.1.8.1-port) for V2562
+  new kernel6.12.81-android16-6-g6151e70c279f-ab16675450-4k; claims3/3
+  cold boots,KernelSU-Nextv3.4.2,public gist logs,personal APK/runner
+  hashes. External claims/logs/screenshots were not validated and not
+  fetched/adopted; no device test.
+- Scope decision: README/profile-policy restrict future kernel updates
+  and additional verification to original five families (OP12,OP13,
+  OP15,OP16,Find X9 Ultra); V2562 is outside that list. The PR calls
+  itself a user report rather than a support request, but it requests
+  recording/promotion of a new-kernel V2562 campaign. Precedent PR#263
+  (out-of-scope new-device PR) was closed wontfix with a short English
+  explanation and own-fork invitation. Applied same policy; reviewed
+  metadata/diff only, did not merge or endorse the profile.
+- At23:01:20Z posted one English comment on#288 (issuecomment8293076952):
+  thanks for report/project not accepting new-device support/future
+  kernel validation limited to originally verified device families/
+  additional V2562 new-kernel validation outside scope/closing as not
+  planned/no support promised/welcome to continue in own fork. Added
+  label wontfix; plain `gh pr close` succeeded23:01:31Z (CLI rejected
+  unsupported --reason before close; retry without it). REST: closed,
+  merged=false,merged_at null,c1,review_comments0,labels[wontfix],
+  state_reason null for PR. No code/doc merge. PR-triggered checks did not
+  pass (initial action_required; later failure for head); no pass claim.
+- Period totals: new Issue0,new PR1,closedPR1,external comments0,own
+  comment1,reviewcomments0,reviews0. Open Issue0,open PR1 after closure.
+  No actionable own-side task. Waiting only PR#253 author3/3 clean-boot
+  evidence (not subject to48h close).
+- main=origin5cdfddd097998ebec1629f535d94d232a93690d5 (before patrol
+  record); android-build53209631053 completed/success. Latest
+  Shark-en_2.6.21 unchanged. #282 shipped/closed; #285/#286/#287/#276
+  closed. Firsthand OP16 .302 caveat at16:30 Jan1 and MTP-only device note
+  at19:30 Jan1 retained.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,ahead5/behind0; latest
+  scheduled Sync upstream53130727617 success;no dispatch.
+- Awesome rotation CVE-2026-80521: upstream=fork main
+  769eb8d16f2ca02220d78a65644235ff46f591ec identical,upstream dated
+  2026-12-16T05:04:46Z;release0,tag0,openPR0,openissues0;GPL-2.0-only with
+  MIT component. Same SHA as existing review,no new commit/profile/
+  validation. Assessment unchanged: AF_UNIX SCC GC UAF race; verified
+  target6.12.58 g142ddad31e60 not in current Shark-en table;6.18.21
+  profile static adaptation only;lowest-priority/high-risk watch-only,
+  no code imported/no device test.
+
 ### 07:30 JST Jan2 2027 own-side check: no open issues, no new activity
 
 - Live07:30:03 JST; scope since07:00:15. Open Issue0. OpenPR#253 c4,
