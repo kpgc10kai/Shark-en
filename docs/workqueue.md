@@ -10565,6 +10565,38 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 21:00 JST Jan2 2027 patrol + own-side: PR #288 wake-delay disclosure
+
+- Scope: 20:01:37-21:00:07 JST. Open Issue0. Open PR1 (#253 c4,
+  reviews0,reviewcomments0,comments4,MERGEABLE/CLEAN unchanged).
+  Since last patrol: new issues0,PRs0,normal issue comments1,
+  review comments0,reviews0,closed0. One update: merged PR #288
+  (closed) received comment from acaN at2027-01-02T11:48Z:
+  same sleep/wake delay as #276 reported on both upstream Shark-en
+  with supported V2562 17.1.7.6 and their 17.1.8.1 build, using
+  KernelSU-Next and FinaSU on clean boots. Request to disclose this
+  against the verified X300 Ultra listing. #276 itself closed.
+- Own-side action: added the report to the Operational note in
+  docs/v2562-17.1.8.1-manager-coldboot.md and linked it from the
+  README verified-device row. Explicitly says "verified" means the
+  recorded root/cold-boot campaign, not regression-free sleep/wake;
+  user report, not independent maintainer validation. Replied to
+  PR #288 comment8306346411 in English with the same scope and
+  no fix/ETA promise. Change is docs-only; no app/runtime code.
+- main before commit d6f98ab5b76727b463d7af147be44ea776865630;
+  android-build 53288183542 success. Latest Shark-en_2.6.21.
+- gbl_root_hawi unchanged: upstream main d9a0f4b4... (2026-12-14),
+  release1.1.28, openPR0; fork main c135862..., ahead5/behind0;
+  latest scheduled Sync upstream 53284936169 success.
+- Awesome rotation CVE-2026-80521 unchanged: upstream=fork main
+  769eb8d16f2ca02220d78a65644235ff46f591ec; release0,tag0,openPR0;
+  GPL-2.0. Same SHA as prior review,no new profile/validation.
+  Watch-only,no code imported/no device test.
+- Waiting: #253 author3/3 clean-boot evidence remains the only open
+  PR input. No other actionable Shark-en own-side code task.
+  (20:30 ownside reminder fell during direct O+Support user work;
+  no separate commit was made until this21:00 batch.)
+
 ### 20:00 JST Jan2 2027 patrol: no activity, waits only
 
 - Scope19:00:16-20:01:37 JST (live query run at20:01:37 due tool timing).
