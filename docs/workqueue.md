@@ -10565,6 +10565,43 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 00:30 JST Jan3 2027 own-side check: OP15 burst-miss log noted, waits only
+
+- Live00:30JST: main=origin05cb1aa569418b9358a4b10892447b773e0da685.
+  OpenIssue1 #290 (needs-info,comments1 from our00:01 triage), openPR1 #253
+  (needs-info,CONFLICTING/DIRTY). No new comments/reviews/updates since
+  00:01. android-build53314472387 success for05cb1aa; latest release
+  Shark-en_2.6.21 unchanged. Per owner instruction do not add further
+  #290 comments until a cause is identified.
+- Owner supplied shark-en-live-log-1798903543310 (1).txt,4476B, SHA-256
+  d2646206db827148141593e6b5705d4328e9b4f9bd49e903c72c97d411fdd144.
+  Read it all (75 lines). It contains one attempt at00:25:06JST:
+  BOOT_REASON=reboot,userrequested; KSUD3.3.2(uapi7); PROBE_OK;
+  buffer_size_kb8195(was1410); page_alloc334/page_free332/pairs1029/votes1026;
+  fake_cred succeeded; then stage selinux burst hit=0 after3446ms,
+  FAIL=selinux,FAIL_EXIT=selinux,PLANT_FAIL enforce=Enforcing,exploit exit13,
+  KernelSU module not loaded. This matches the known #246 selinux burst-miss
+  reliability class, not #290's SU_WAIT_TIMEOUT/module-loaded signature.
+  BOOT_REASON=reboot,userrequested is acceptable as one new-boot sample under
+  the aligned definition: a normal reboot such as adb reboot is allowed; record
+  the reboot method, and full power-off/on is not required. This single file
+  cannot establish three consecutive samples. Owner reported three exit13
+  results but no other logs were provided here. Correction: the earlier
+  statement that this was "not a clean boot" wrongly applied the superseded
+  full power-off/on requirement; owner reaffirmed the aligned definition at
+  00:31JST. The existing #290 comment was edited in place (same comment
+  8309661074, updated00:31:35JST; no new comment) to remove the old wording
+  and state three consecutive new-boot runs under that definition.
+- No own-side code/profile/build change: the file already records this
+  nondeterministic burst-miss as unresolved; enabling broad PLANT_RELIABILITY
+  is speculative, and the full required clean-boot sample set or exact
+  Shark-en versionCode/full fingerprint is not available. Remaining input:
+  other two complete logs (same build, reboot method per boot, auto-root
+  disabled, no pre-existing su/module, one attempt per boot), exact Shark-en
+  versionName/versionCode, full ro.build.fingerprint, manager/backend.
+  No issue comment, no device action, no gbl/Awesome rotation on this
+  own-side-only reminder.
+
 ### 00:00 JST Jan3 2027 patrol: new OnePlus15 bug report #290, needs-info
 
 - Scope: 23:04:00JST Jan2 - 00:01JST Jan3 (live API). At start Open Issue0;
