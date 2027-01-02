@@ -10565,6 +10565,33 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 02:30 JST Jan3 2027 own-side check: triaged new enhancement #294
+
+- Live02:30JST: main=origin 2a87944faf95858d6aa095a52c37799c9083eb0d.
+  Open Issue2 at start: #290 (needs-info,comments2) + new #294; OpenPR1
+  #253. New Issue1 #294 "Add a configurable delay for 'Soft reboot after
+  rooting'" by Pbg4444 at02:27:30JST, comments0, no labels. No other new
+  comments/updates; #290 unchanged. Latest android-build53328738530
+  success for2a87944; release Shark-en_2.6.21 unchanged.
+- Read #294 body. OnePlus13 ColorOS17.0.1.202, Shark-en2.6.21, NyaZygisk
+  v2.7.2(508), FinaSU, Vector. Soft reboot Immediately fires before
+  NyaZygisk attaches (root~33.0s, daemon~33.7s, zygote killed~34.6s;
+  monitor_stop_reason=rearm failed). Asks for optional delay e.g.5s so
+  the monitor can attach; manual manager soft reboot always works.
+  This is an ENHANCEMENT, not new-device request or missing-info bug.
+  Added label enhancement and posted concise English acknowledgement
+  comment8312572090: no implementation or ETA promised. Left open.
+- Feasibility note (no code change): MainActivity has softRebootAfter /
+  softRebootDelayMin with existing selector values0,1,2,3 minutes
+  (Immediate / In N min); a seconds-scale post-root delay is a new
+  setting/UI behavior. Implementation remains for maintainer decision;
+  no device test. Other existing behavior unchanged.
+- #291-#293 remain closed/not planned and locked. #290 not commented per
+  owner instruction. Next input: owner decision on #294 design; device
+  validation of the new K61269 ETXTBSY build; #290 recurrence evidence;
+  #253 author3/3 clean-boot evidence. No gbl/Awesome rotation on this
+  own-side-only reminder.
+
 ### 02:00 JST Jan3 2027 patrol: closed three Poco X8 Pro new-device requests
 
 - Scope: 01:00:30-02:00JST. At start Open Issue4 (#290 needs-info + new
