@@ -10565,6 +10565,35 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 20:00 JST Jan2 2027 patrol: no activity, waits only
+
+- Scope19:00:16-20:01:37 JST (live query run at20:01:37 due tool timing).
+  Current open Issue0; no open issue body/comments to reread. OpenPR1:
+  #253 c4,needs-info,reviews0,reviewcomments0,comments4,MERGEABLE/CLEAN
+  confirmed both list+REST and unchanged. Period: new issues0,PRs0,
+  comments0,reviewcomments0,reviews0,updates0,closed0. No actionable
+  Shark-en own-side task.
+- main=origin12c55ec82f74dd501f4fbdd5f7992e49f95e50ac; android-build
+  53284966692 completed/success. Latest Shark-en_2.6.21 unchanged.
+- Waiting/next input: only PR#253 author3/3 clean-boot evidence (not
+  subject to48h close). #282 completed/locked, #288 merged, #289 closed;
+  #285/#286/#287/#276 closed. No further release authorized or needed.
+- gbl_root_hawi code/release unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0.
+  New scheduled Sync upstream53284936169 completed/success atfork
+  c135862;no dispatch needed.
+- Awesome rotation CVE-2026-90329: upstream=fork main
+  2df5cd3dca13972c99a0c626d9faf0b8417527c6 identical,upstream dated
+  2026-12-16T08:06:30Z; release0,tag0,openPR0,open issues0; MPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: watch-only,no code imported/no device test.
+- Separate user-directed O+ Support V2.15.69 static-analysis goal is
+  active in this session (not a Shark-en repo task). Findings in
+  workspace oplus-support-v21569-analysis/REPORT.md. No login,
+  no credential guessing, no device write.
+
 ### 19:30 JST Jan2 2027 own-side check: no new activity
 
 - Live19:30:39 JST; scope since19:00:16. Open Issue0. OpenPR#253 c4,
