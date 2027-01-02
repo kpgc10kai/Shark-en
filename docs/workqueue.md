@@ -10565,6 +10565,19 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 03:30 JST Jan3 2027 own-side check: no new activity, waits only
+
+- Live03:30JST: main=origin e9936ec086b935da75fef7d171b517e37d22462b.
+  Open Issue2 (#294 enhancement,comments1; #290 needs-info,comments2),
+  OpenPR1 #253. No new Issue/PR/comment/review/update since03:00.
+  Latest android-build53335878047 success for e9936ec; latest release
+  Shark-en_2.6.21 unchanged. No new own-side code/profile/build task.
+- Wait inputs only: owner to test new K61269 ETXTBSY-retry binary on device;
+  owner design/priority decision for #294 then implementation; #290
+  recurrence/root-cause evidence (no comment per owner); #253 author3/3
+  clean-boot evidence. No gbl/Awesome rotation on this own-side-only
+  reminder. No device test or release action.
+
 ### 03:00 JST Jan3 2027 patrol: no new activity after #294 triage
 
 - Scope: 02:00:45-03:00JST. Open Issue2: #294 (enhancement,comments1;
