@@ -10565,6 +10565,34 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 23:00 JST Jan2 2027 patrol: no new external activity; PR253 now conflicting
+
+- Scope: 22:00:05-23:04 JST (live API query 23:04 JST). Open Issue0.
+  Open PR1 #253 (c4, reviews0, reviewcomments0, updated
+  2026-12-28T23:03:45Z, needs-info). PR body and all4 comments reread from
+  start; no new external activity. Period: new issues0, PRs0, issue comments0,
+  review comments0, reviews0, updated items0, closed0.
+  PR #253 still waits for the author's3/3 clean-boot evidence.
+- PR #253 merge state now reports mergeable=false /
+  mergeStateStatus=CONFLICTING (REST mergeable_state dirty; list field null).
+  Head27c6954c4... ahead2/behind378 against main; base6900ecb. This supersedes
+  the older MERGEABLE/CLEAN observation; the PR itself was not updated
+  (updated_at Dec28). Do not close: PR is excluded from the48h issue rule.
+- main=origin=0a8f7d36d1b3716e6d258d5af9fdf281c4dc4475 (22:30 own-side
+  record). android-build53304398672 completed/success for this SHA. Latest
+  release Shark-en_2.6.21 unchanged. Pre-existing untracked files untouched.
+- gbl_root_hawi unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14), release1.1.28,
+  openPR0; fork main c135862b95d887492ba6b6fcb81ca51ea418195e, compare
+  ahead5/behind0. Latest scheduled Sync upstream53284936169 success; no
+  dispatch needed.
+- AwesomeHyper all5 quick rotation check: upstream=fork and no release/tag/
+  openPR for 97935=e42795d..., 80770=3723b01..., 64366=8e31de0...,
+  90329=2df5cd3..., 80521=769eb8d...; all match documented baselines.
+  No new profile/validation and no adoption/device action.
+- No new own-side code/profile/build task. Only external wait remains:
+  PR #253 author's3/3 clean-boot evidence. No device actions.
+
 ### 22:30 JST Jan2 2027 own-side check: no new activity, waits only
 
 - Scope since22:00:05 JST. main=origin=a121b360d7a7c97754b32f3818a3a23ffe40f14f.
