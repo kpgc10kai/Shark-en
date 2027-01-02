@@ -10565,6 +10565,28 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 01:30 JST Jan3 2027 own-side check: runner-build pin verification passed
+
+- Live01:30JST: main=origin f3b20ac13811a097b573a1b8d0e9b4e3a4fdd660.
+  Open Issue1 #290 (needs-info,comments2), OpenPR1 #253 (needs-info,
+  CONFLICTING/DIRTY). No new issue, PR, comment, review or update since
+  the01:00 patrol. Latest android-build53321449070 success at f3b20ac;
+  release Shark-en_2.6.21 unchanged.
+- Own-side follow-up completed: the ETXTBSY fix783a1ad had a local
+  reproducibility build (baseline matched old pin5283F696...B9D1; new
+  lib448912B SHA-256 2FCDF6C75BFA3915910FE405E4FE72CA002D6899ADACD2B329266F48C99CF2E3)
+  and android-build success, but the updated runner-build hash pin had not
+  been exercised. Dispatched runner-build workflow_dispatch on main
+  f3b20ac: run53324982885 completed/success, both apk-lib and rust-runners
+  jobs success. The apk-lib pin check and APK packaged-lib comparison show
+  2fcdf6c7...cf2e3 for libk61269.so; rust-runners clean-build compare
+  reports the same checked-in hash. No release/tag/versionCode change.
+- No remaining own-side code/profile/build task. Remaining external waits:
+  owner to test the new build on device for ETXTBSY retry; #290 reporter
+  evidence/root-cause (no additional comment per owner, last comment
+  15:44:40Z); #253 author3/3 clean-boot evidence. No gbl/Awesome rotation
+  on this own-side-only reminder.
+
 ### 01:00 JST Jan3 2027 patrol: #290 reporter replied with one successful log
 
 - Scope: 00:01:30-01:00JST. At start Open Issue1 #290 (needs-info,1 comment
