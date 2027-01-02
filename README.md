@@ -3,9 +3,9 @@
 <p align="center"><b>One-click temporary root and manager-switching tool for multiple Android devices</b></p>
 
 > [!CAUTION]
-> ### Additional verification is limited to the original five device series
+> ### Maintainer-run additional verification is limited to the original five device series
 >
-> **Future kernel updates and additional verification are limited to the original list: OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**
+> **Maintainer-run future kernel updates and additional verification are limited to the original list: OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**
 
 > [!IMPORTANT]
 > **Support is profile-based. New device families are not accepted.**
@@ -13,8 +13,9 @@
 > - The app matches the exact full kernel release (`uname -r`) to a known profile. The table below records tested configurations; it is **not an allowlist**.
 > - Other devices or regional variants sharing a mapped kernel may be tried **at your own risk**. They are not verified or supported; crashes, reboots, data loss, or an unbootable device are possible.
 > - Known untested collisions show an **Untested device profile** warning and require confirmation before One-click root. Unknown kernel releases remain unsupported.
-> - New device families/profiles and per-device validation are not offered. New device-support requests will be closed. Requests sent via Telegram will be ignored and deleted.
-> - Future kernel updates and additional verification are limited to the original list: **OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**. A report for one of these families on an unmapped kernel is not a new-device request. If the reporter is willing to test a dedicated build and provide complete clean-boot logs, a test build may be considered. No success, compatibility, support or ETA is promised. No other device is added to verification.
+> - New device families/profiles and maintainer-run per-device validation are not offered. New device-support requests will be closed. Requests sent via Telegram will be ignored and deleted.
+> - PRs documenting a user's own validation are welcome, including documentation-only reports for devices or kernels outside that list. They are user reports, not new-device support requests. No maintainer-run follow-up validation, support, or promotion is promised.
+> - Maintainer-run future kernel updates and additional verification are limited to the original list: **OnePlus 12, OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**. A report for one of these families on an unmapped kernel is not a new-device request. If the reporter is willing to test a dedicated build and provide complete clean-boot logs, a test build may be considered. No success, compatibility, support or ETA is promised. No other device is added to verification.
 >
 > See [Profile-based access and self-risk policy](docs/profile-policy.md).
 

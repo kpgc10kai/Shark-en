@@ -10565,6 +10565,37 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 10:52-10:54 JST Jan2 2027 own-side: PR#288 reopened after mistaken closure
+
+- Owner corrected policy: user-run validation PRs are welcome; this project
+  will do no additional validation. The08:00 patrol wrongly applied the
+  new-device support-request closure rule to PR#288. #288 is a doc-only
+  user report, not a support request; closure was our mistake. The prior
+  closed/wontfix decision and its records are superseded for current state.
+- Reopened PR#288 at2027-01-02T01:52:27Z and removed wontfix; current open,
+  merged=false,unmerged,labels[],changed_files3,c1. We initially edited
+  old closure comment8293076952, then per owner's instruction deleted it
+  and posted fresh comment at01:53:07Z,id8296180994:
+  `Reopened. My earlier closure was a mistake: this documentation-only
+  report of your own device validation is welcome. The project does not
+  plan additional device validation and does not promise support or
+  promotion. Sorry for the mistaken closure and the disruption.`
+  API comments now exactly that one new comment; old id is gone. PR is
+  still unmerged,no review or approval. Reopened PR workflows
+  53232109193/53232109190 were action_required; no pass claim.
+- Clarified policy docs in same correction: README top caution and bullets
+  now say maintainer-run updates/validation limited to the five series;
+  documentation-only user-validation PRs are welcome, are user reports,
+  no maintainer-run follow-up validation/support/promotion promised.
+  docs/profile-policy.md Updated2027-01-02 plus matching Issue-policy
+  paragraph: not closed solely for being outside verification scope.
+  No profile/kernel validation or support/promotion change; nothing merged.
+- Current open Issue0; open PRs2: #288 as above and#253 c4,needs-info,
+  reviews0,reviewcomments0,comments4,MERGEABLE/CLEAN unchanged. No new
+  issues/comments. Waiting for maintainer review of#288 (no extra
+  validation planned) and PR#253 author3/3 clean-boot evidence. Latest
+  release2.6.21 unchanged; no release authorized/needed.
+
 ### 10:30 JST Jan2 2027 own-side check: no new activity
 
 - Live10:30:03 JST; scope since10:00:16. Open Issue0. OpenPR#253 c4,
@@ -10675,7 +10706,7 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   #287/#276 closed. The16:30 Jan1 record retains firsthand OP16 .302
   caveat;19:30 record notes device MTP-only.
 
-### 08:00 JST Jan2 2027 patrol: out-of-scope V2562 PR#288 closed wontfix
+### 08:00 JST Jan2 2027 patrol: out-of-scope V2562 PR#288 closed wontfix [CLOSURE REVERSED at10:52; see above]
 
 - Read cutoff07:00:15-08:00:15 JST; patrol triage actions completed
   around08:01:20-08:01:31 JST. Current open Issue0. Current open PR1

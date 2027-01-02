@@ -1,6 +1,6 @@
 # Profile-based access and self-risk policy
 
-Updated: 2026-12-31. The device-profile policy is included since Shark-en
+Updated: 2027-01-02. The device-profile policy is included since Shark-en
 2.6.7; the corrected manager-aware policy is included in Shark-en 2.6.9
 (2.6.8 exposed manager choices that its old variant libs did not honor).
 Shark-en 2.6.16 adds the Untested device profile warning for other
@@ -187,15 +187,23 @@ name or a similar kernel string.
 
 ## Issue policy
 
-New device families/profiles and per-device validation are not offered. New
-device-support requests will be closed. Future kernel updates and
-additional verification are limited to the original list: **OnePlus 12,
+New device families/profiles and maintainer-run per-device validation are not
+offered. New device-support requests will be closed. Maintainer-run future
+kernel updates and additional verification are limited to the original list: **OnePlus 12,
 OnePlus 13, OnePlus 15, OnePlus 16, and Find X9 Ultra**. A report for one of
 these families on an unmapped kernel is **not** a new-device request and
 must not be closed by that rule. If the reporter is willing to test a
 dedicated build and provide complete clean-boot logs, a test build may be
 considered. No success, compatibility, support or ETA is promised. No other
 device is added to verification.
+
+PRs documenting a user's own validation are welcome, including documentation-
+only reports for devices or kernels outside that list. They are user reports,
+not new-device support requests and must not be closed solely because the
+device or kernel is outside the verification scope. The project does not plan
+maintainer-run follow-up validation for these reports. Accepting or recording
+a report does not add a device or kernel to the verified table or promise
+support.
 
 A user success report for an unverified device or manager combination is a
 user report, not validation, and does not change the stable table. For an
