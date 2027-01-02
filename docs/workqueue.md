@@ -10565,6 +10565,36 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 04:30 JST Jan3 2027 own-side check: closed #295, triaged #288 wake-delay proposal
+
+- Live04:30JST: main=origin889ae3951c350419d2c5bc3f3cc1367c02241ac1.
+  Open Issue after triage2 (#294 enhancement,#290 needs-info), OpenPR1 #253.
+  New activity since04:00: Issue #295 "Support request: Xiaomi14T Global
+  (degas,MT6897)..." by depo23 at04:14:26JST, comments0,labels none;
+  one comment8314451095 by acaN at04:06:23JST on closed/merged PR288.
+  No other comments/updates.
+- #295 is an explicit new-device request with a vulnerable Xiaomi14T
+  global boot image and offer to test; outside original five families.
+  Added device-request label, posted short English policy comment
+  8314921115, closed as not_planned at04:30:26JST. No support requested.
+- PR288 comment is a substantive V2562 wake-delay root-cause/mitigation
+  proposal: acaN rooted cause in resume_console()->__pr_flush()
+  msleep(1000) with suspended ttynull console; proposes writing `N` to
+  /sys/module/printk/parameters/console_suspend in V2562_plant before
+  SELinux restore. Fork branch acaN/Shark-en:v2562-17.1.8.1-port commit
+  11dbe9e... adds doc section; measurements on fork-only 17.1.8.1
+  V2562 (6.12.81-g6151e70c279f), says 49/49 windows <1ms after fix.
+  Main currently has no console_suspend handling. This is a symptom
+  workaround for ttynull, not kernel fix; fork-only and unreviewed for
+  upstream. No adoption decision; replied (comment8314929397) thanking
+  and asking for a separate PR with exact change, scope, tradeoffs; no
+  promise/ETA. Recommend owner review of separate PR (medium interest;
+  measure benefit vs sleep power and #276 applicability).
+- Latest known CI before this record: android-build53343178463 success
+  for889ae39. Release Shark-en_2.6.21 unchanged. #290 no comment per
+  owner; no device test. No gbl/Awesome rotation on own-side-only
+  reminder.
+
 ### 04:00 JST Jan3 2027 patrol: no new activity, waits only
 
 - Scope: 03:00-04:00JST. Open Issue2 (#294 enhancement,comments1; #290
