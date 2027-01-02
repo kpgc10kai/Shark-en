@@ -10565,6 +10565,41 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 01:00 JST Jan3 2027 patrol: #290 reporter replied with one successful log
+
+- Scope: 00:01:30-01:00JST. At start Open Issue1 #290 (needs-info,1 comment
+  from our00:01 triage, edited00:31); Open PR1 #253 (c4,r0,needs-info,
+  CONFLICTING/DIRTY,updatedDec28). New Issues0, new PRs0, one new normal
+  comment (#290 comment8310490681 by reporter Jackamma at00:44:40JST),
+  review comments0, reviews0, updated1 (#290), closed0.
+- Read #290 body and both comments from start. Reporter says after a full
+  power off/on the retry worked; supplied Shark-en2.6.21 versionCode20621,
+  CPH2747/OP611FL1, full fingerprint
+  OnePlus/CPH2747/OP611FL1:17/CP2A.260605.016/B.R4T3.50a3663-29f0eba-29fce1c:user/release-keys,
+  ShizukuNext14.0.49-next (Wireless ADB), MANAGER=KernelSU, exact g5fd
+  kernel and one complete successful log (BOOT_REASON=shutdown,userrequested;
+  uid0/Enforcing/kernelsu Live/SU_ID_RC0/exit0). No previous attempt.
+  This is one success log, not the requested three consecutive new-boot
+  runs, and the original SU_WAIT_TIMEOUT cause is not identified.
+- Per owner instruction no further #290 comment until cause is known.
+  needs-info remains; last comment now15:44:40Z -> 48h close review not
+  before Jan5 00:44JST. No label/comment action this round.
+- main=origin783a1ad1bf579aca0d8b4989ee048ce81dbf6da5 (K61269 ETXTBSY
+  retry fix, see00:57 entry). android-build53321005943 success for783a1ad;
+  latest release Shark-en_2.6.21 unchanged. No new own-side code/profile
+  task beyond the just-landed retry fix; its on-device validation waits for
+  the owner to test a new build.
+- gbl_root_hawi unchanged: upstream main d9a0f4b4..., release1.1.28,openPR0;
+  fork main c135862..., ahead5/behind0; latest scheduled Sync53284936169
+  success; no dispatch needed.
+- AwesomeHyper all5 rotation check unchanged: upstream=fork and no release/
+  tag/openPR for 97935,80770,64366,90329,80521; baseline SHAs match.
+  No new profile/validation; no code import/device test.
+- Priority: #290 is the only open Issue; immediate failure was not repeated
+  after power-off/on but root cause unknown. Next needed input: reoccurrence
+  observations or the requested clean-boot series; #253 remains waiting
+  for author3/3 clean-boot evidence.
+
 ### 00:57 JST Jan3 2027 own-side fix: retry K61269 su ETXTBSY after ksud install
 
 - Owner supplied OP15 KernelSU logs: 00:41 run reached exploit exit=0 and
