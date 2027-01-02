@@ -10565,6 +10565,43 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 00:00 JST Jan3 2027 patrol: new OnePlus15 bug report #290, needs-info
+
+- Scope: 23:04:00JST Jan2 - 00:01JST Jan3 (live API). At start Open Issue0;
+  Open PR1 #253 (c4,r0,needs-info,updatedDec28,CONFLICTING/DIRTY).
+  During the period new Issue1 #290 "OnePlus 15 - SU_WAIT_TIMEOUT"
+  (user Jackamma, created23:44:02JST, no comments initially, no labels;
+  updated23:52:43JST). New PR0, incoming normal comments0, review comments0,
+  reviews0, closes0. PR253 unchanged.
+- Read #290 body and comments from start. OnePlus15 CPH2747/OP611FL1,
+  CPH2747_17.0.1.201(EX01), Android17, security patch2026-11-01,
+  uname 6.12.69-android16-6-g5fd39602326e-ab16372235-4k. This kernel is in
+  the README OnePlus15 list ("profile available;3/3 pending"), so this is a
+  bug report on an existing supported family, NOT a new-device request;
+  do not close it. It reports SU_WAIT_TIMEOUT after [3/4] wait for su,
+  later Permission denied lines, MANAGER_START=late-load, KernelSU module
+  loaded, but KernelSU app list not loading. Earlier #246 was same family/
+  kernel but plant/page-discovery failure and is closed; no active duplicate
+  to merge.
+- Missing: Shark-en versionName/versionCode; full ro.build.fingerprint;
+  exact manager app/version and privileged backend; full clean-boot log
+  after full power-off/on with one attempt; prior-attempt context. Added
+  label needs-info and posted English comment 8309661074 at00:01:16JST
+  asking only for those details, with no fix/ETA promise. Issue stays open.
+  After action: Open Issue1 (#290), Open PR1 (#253).
+- main=origin32b4c1b8e65d5b4c87951474fb563bb19fc8f238. android-build
+  53311084249 completed/success for32b4c1b. Latest release Shark-en_2.6.21
+  unchanged. No own-side code/profile/build task.
+- gbl_root_hawi unchanged: upstream main d9a0f4b4..., release1.1.28,openPR0;
+  fork main c135862..., ahead5/behind0; latest scheduled Sync53284936169
+  success; no dispatch needed.
+- AwesomeHyper all5 rotation check unchanged: upstream=fork and no release/
+  tag/openPR for 97935,80770,64366,90329,80521; documented baseline SHAs
+  match. No new profile/validation; no code import or device test.
+- Priority: #290 is the only open Issue and needs triage after requested
+  evidence arrives. Next input: reporter's missing details; #253 author's
+  3/3 clean-boot evidence.
+
 ### 23:30 JST Jan2 2027 own-side check: no new activity, waits only
 
 - Live check at23:32 JST, scope since23:06 JST. main=origin=
