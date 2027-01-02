@@ -10565,6 +10565,27 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 04:00 JST Jan3 2027 patrol: no new activity, waits only
+
+- Scope: 03:00-04:00JST. Open Issue2 (#294 enhancement,comments1; #290
+  needs-info,comments2), OpenPR1 #253. New Issue0, newPR0, new normal
+  comments0, reviewcomments0, reviews0, updates0, closed0 since03:00.
+  Open issue bodies/comments unchanged (reread prior complete copies).
+- main=origin 517fae084f0b48de420ccbb3d304972f75806b2e.
+  android-build53339559865 success for517fae0. Latest release
+  Shark-en_2.6.21 unchanged. No own-side code/profile/build task.
+- gbl_root_hawi unchanged: upstream main d9a0f4b4..., release1.1.28,
+  openPR0; fork main c135862..., ahead5/behind0; latest scheduled
+  Sync53284936169 success; no dispatch needed.
+- AwesomeHyper rotation CVE-2026-64366: upstream=fork main8e31de08...,
+  2026-12-22T18:46:13Z; release0,tag0,openPR0; MPL-2.0 baseline unchanged.
+  Other4 equality check all upstream=fork at documented baselines.
+  No new profile/validation; license notes unchanged; no import/device test.
+- Priority unchanged: #294 needs owner design decision; #290 waits
+  recurrence/root-cause evidence (no comment per owner instruction);
+  #253 waits author3/3 evidence. Also owner device validation of new
+  K61269 ETXTBSY-retry build outstanding. No blocker beyond external waits.
+
 ### 03:30 JST Jan3 2027 own-side check: no new activity, waits only
 
 - Live03:30JST: main=origin e9936ec086b935da75fef7d171b517e37d22462b.
