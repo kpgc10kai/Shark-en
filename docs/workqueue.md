@@ -10565,6 +10565,33 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 00:57 JST Jan3 2027 own-side fix: retry K61269 su ETXTBSY after ksud install
+
+- Owner supplied OP15 KernelSU logs: 00:41 run reached exploit exit=0 and
+  KernelSU module loaded, but SU_ID_RC=-1 / screenshot-stack absent with
+  "Text file busy (os error 26)" and no final uid/SELinux proof; 00:44 run
+  had only ANTIROOT_STATE=Text file busy after ANTIROOT_STOP_RC=0, while
+  uid=0(root), u:r:ksu:s0, Enforcing, kernelsu Live, SU_ID_RC=0 passed.
+- Code-level cause: in exploit/rust-kplant-legacy/src/main.rs, su_cmd()
+  returns the io::Error string as its output on spawn failure; finish_cmd
+  prints it. ETXTBSY therefore means execve("su") failed because the su
+  executable was open for writing, not a getprop/id error. The failures
+  start just after KSUD_INSTALL_RC=0; ksud install/manager su update is the
+  likely writer. The command did not start, so retrying does not duplicate
+  side effects.
+- Patched su_cmd under cfg(feature="k61269") only: retry ETXTBSY
+  (raw_os_error 26) up to50 times at100ms (about5s); log
+  SU_ETXTBSY_RETRY once on first retry; return original error after budget.
+  Other errors/features unchanged; no issue comment, no device test.
+- Rebuilt with Rust1.100.0/NDK r27.0.12077973 aarch64-linux-android
+  API31; baseline unmodified rebuild exactly matched old pinned
+  5283F696...B9D1 (448336B). Patched lib 448912B SHA-256
+  2FCDF6C75BFA3915910FE405E4FE72CA002D6899ADACD2B329266F48C99CF2E3
+  (contains SU_ETXTBSY_RETRY). Replaced app/app/src/main/jniLibs/arm64-v8a/
+  libk61269.so; updated the sha256 pin at runner-build.yml:308.
+  New note docs/k61269-etxtbsy-retry.md. This is a post-root verification
+  reliability fix, not a OnePlus15 3/3 validation claim.
+
 ### 00:30 JST Jan3 2027 own-side check: OP15 burst-miss log noted, waits only
 
 - Live00:30JST: main=origin05cb1aa569418b9358a4b10892447b773e0da685.
