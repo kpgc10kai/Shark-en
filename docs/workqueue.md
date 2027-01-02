@@ -10565,6 +10565,55 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 11:04-11:08 JST Jan2 2027 own-side: PR#288 reviewed+merged; #289 new-device request closed
+
+- Owner said `進めて` after our status report for#288. Reviewed PR as a
+  documentation-only user validation report, not as official validation
+  or a support/promotion promise. Verified diff is docs-only3files,+125
+  lines,+2 JPGs. Inspection for review (not device revalidation): public
+  gist has3 logs boot-1/2/3.log,4193B each; each has distinct slide and
+  lines RESULT=SUCCESS,finit rc=0,enforce=1; screenshots fetched to
+  pr288-evidence (582x1280 each) show manager Working/KernelSU-Next
+  v3.4.2(33355-5)/Android17 and History3 results30.9/31.4/31.2s. No
+  additional device test was run.
+- Initial contributor workflow runs53232109190(android-build),53232109193
+  (runner-build) were action_required; approved both via API. Both
+  completed/success at head e3ff925. PR became mergeable/CLEAN.
+  Review APPROVED at2027-01-02T02:06:47Z:
+  "Reviewed as a documentation-only user validation report. This PR
+  adds one campaign record and two screenshots for three user-run V2562
+  cold boots, with the claimed device/kernel/version details, linked
+  public logs, and disclosures present. Accepting it records the user's
+  report; it is not independent validation, device support, or a
+  promotion promise. Thanks for documenting the work and provenance."
+- Squash merged by kpgc10kai at2027-01-02T02:06:50Z. Merge commit
+  a376f9495910d6bcb244d39e3704ee2634676100
+  `docs: record vivo X300 Ultra 17.1.8.1 (V2562) 6.12.81 cold-boot
+  campaign (#288)` adds docs/v2562-17.1.8.1-manager-coldboot.md and the
+  two screenshots; no source/profile/runner change. Branch not deleted.
+  PR state closed,merged=true; approvals1,comments1(our apology),
+  reviewcomments0. Main before merge2fc266f; after mergebased main now
+  a376f94. Post-merge android-build53233621797 completed/success.
+  Latest release Shark-en_2.6.21 unchanged; this is a user report,not
+  a new verified/support row.
+- During merge follow-up, new Issue#289 (`Device Support Request: POCO
+  C75 5G (warm) - 6.1.157-...22bc711aead3...`) was detected (created
+  2027-01-02T02:03:18Z by lorem-zw,c0,no labels). It requests device
+  support for POCO C75 5G on the6.1.157 Note14Pro/POCOX7 kernel;
+  README lists that kernel verified only for RedmiNote14Pro5G/POCOX7 and
+  POCO C75's verified profile is a different6.6.118 kernel. Followed
+  README/policy and prior#251: posted one English comment8296428810 at
+  02:07:42Z (new device support closed; this configuration not supported
+  or verified; log noted but no device-specific support/profile/fix
+  promise); label wontfix; closed not planned02:07:44Z. Lock closed
+  issues53233717058 success; locked true,c1,wontfix.
+- Final current counts: open Issues0; open PRs1 (#253 c4,needs-info,
+  reviews0,reviewcomments0,comments4,MERGEABLE/CLEAN,unchanged).
+  #282 and#289 closed; #288 merged; #285/#286/#287/#276 closed.
+  next input PR#253 author3/3 evidence. No pending actionable own-side
+  work. Main currently a376f94; this record commit follows. No release
+  action authorized/needed.
+
 ### 11:00 JST Jan2 2027 patrol: PR#288 reopened; user validation PRs welcome
 
 - Scope10:00:16-11:00:19 JST. Current open Issue0; no open issue body/
