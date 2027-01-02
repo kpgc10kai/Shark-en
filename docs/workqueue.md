@@ -10565,6 +10565,34 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 18:00 JST Jan2 2027 patrol: no activity, waits only
+
+- Scope17:00:15-18:00:15 JST. Current open Issue0; no open issue body/
+  comments to reread. OpenPR1:#253 c4,needs-info,reviews0,
+  reviewcomments0,comments4,MERGEABLE/CLEAN confirmed both list+REST and
+  unchanged. Period: new issues0,PRs0,comments0,reviewcomments0,reviews0,
+  updates0,closed0. No actionable Shark-en own-side task.
+- main=originb052a6582213901767039fb84951a54be8c6cbb6; android-build
+  53272495173 completed/success. Latest Shark-en_2.6.21 unchanged.
+- Waiting/next input: only PR#253 author3/3 clean-boot evidence (not
+  subject to48h close). #282 completed/locked, #288 merged, #289 closed;
+  #285/#286/#287/#276 closed. No further release authorized or needed.
+- gbl_root_hawi code/release unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0.
+  Latest scheduled Sync upstream53130727617 completed/success atfork
+  c135862;no dispatch needed.
+- Awesome rotation CVE-2026-64366: upstream=fork main
+  8e31de08c716c565e64bd33e8e963a8070aaa073 identical,upstream dated
+  2026-12-22T18:46:13Z; release0,tag0,openPR0,open issues0; MPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: watch-only,no code imported/no device test.
+- Between reminders, static-only triage continued on user-provided
+  unsigned Sakura1.8.452.0 and xiri MultiFlash v2.2.0 installer. Results
+  kept in workspace xiriacg-endpoint-analysis/STATUS.md. Not a Shark-en
+  repo task; neither installer/EXE executed;no signing request.
+
 ### 17:30 JST Jan2 2027 own-side check: no new activity
 
 - Live17:30:06 JST; scope since17:00:15. Open Issue0. OpenPR#253 c4,
