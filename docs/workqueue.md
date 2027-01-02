@@ -10565,6 +10565,51 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 12:00 JST Jan2 2027 patrol: PR#288 merged, #289 new-device request closed
+
+- Scope11:00:19-12:00:18 JST. Current open Issue0; open PR1:#253 c4,
+  needs-info,reviews0,reviewcomments0,comments4,MERGEABLE/CLEAN,
+  unchanged. Period: new Issue1 (#289); new PR0; normal issue/PR comments1
+  (our#289 closure); reviews1 (#288 APPROVED),reviewcomments0; PR merged1
+  (#288), PR reopened0; Issue closed1 (#289).
+- PR#288 (V2562 campaign docs): initial-contributor workflow runs
+  53232109190/53232109193 approved; both success at head e3ff925. Review
+  APPROVED at02:06:47Z, then squash merged by kpgc10kai at02:06:50Z.
+  Merge commit a376f9495910d6bcb244d39e3704ee2634676100 adds only the
+  campaign doc+2screenshots (+125lines); no code/profile/runner change.
+  Accepted as user-run validation report, not independent validation or
+  support/promotion. PR final closed/mergedtrue,reviews1,comments1,
+  reviewcomments0. Post-merge android-build53233621797 success.
+- New Issue#289 at02:03:18Z by lorem-zw: Device Support Request for
+  POCO C75 5G(warm) using6.1.157 Note14Pro/POCOX7 kernel; c0,no labels.
+  That kernel's verified config is RedmiNote14Pro5G/POCOX7; POCOC75
+  verified profile is different6.6.118 kernel. Closed as new-device
+  support request (prior#251): one English comment8296428810 at
+  02:07:42Z,label wontfix,not planned02:07:44Z; locked02:07:51Z via
+  Lock closed issues53233717058 success; c1.
+- Current open Issue0; open PR1#253. #282 completed/locked; #289 closed;
+  #288 merged; #285/#286/#287/#276 closed. No external activity after
+  our actions (since02:08:56Z zero comments/reviewcomments/updates).
+  Latest release Shark-en_2.6.21 unchanged; no release action needed.
+- main=origind962cff54c0075b8083e4b51144931a021bea39a (before this
+  patrol record; includes#288 merge+records); android-build53236111137
+  completed/success for that commit. Latest android-build53233834969
+  success for7091bc9. Waiting only PR#253 author3/3 clean-boot evidence
+  (not subject to48h close); no actionable own-side code task.
+- gbl_root_hawi code/release unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0.
+  Latest scheduled Sync upstream53130727617 completed/success atfork
+  c135862;no dispatch needed.
+- Awesome rotation CVE-2026-97935: upstream=fork main
+  e42795d4682428426a4003445f7d36231026a26d identical,upstream dated
+  2026-12-24T22:01:16Z; release0,tag0,openPR0,open issues0; GPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: tracing histogram trigger UAF; only shipped
+  target vivo PD2618/V2618A outside five families. Immediate priority
+  low;watch-only,no code imported/no device test.
+
 ### 11:30 JST Jan2 2027 own-side check: no new activity after PR288 merge
 
 - Live11:30:04 JST. API since02:08:56Z: comments0,reviewcomments0,issue/
