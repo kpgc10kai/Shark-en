@@ -10565,6 +10565,48 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 11:00 JST Jan2 2027 patrol: PR#288 reopened; user validation PRs welcome
+
+- Scope10:00:16-11:00:19 JST. Current open Issue0; no open issue body/
+  comments to reread. Current open PRs2: #288 reopened and#253.
+  Period: new issues0,new PRs0; PR reopen1 (#288 by our correction),
+  closed0; normal comments1 (our replacement apology comment at10:53:07
+  JST/id8296180994); reviewcomments0,reviews0. No new external feedback.
+- #288 remains docs-only (3files,+125lines,2 images),unmerged,review0,
+  labels[],c1. REST open/mergedfalse/mergeable true/unstable,updated
+  2027-01-02T01:53:07Z. Our erroneous closure comment8293076952 was
+  deleted per owner's instruction; replacement comment8296180994 says
+  closure was a mistake, documentation-only report of user's own
+  validation is welcome, no project additional device validation or
+  support/promotion promise, apology. The earlier closed/wontfix state and
+  08:00 record are superseded by the correction above. PR workflows on
+  reopen remained action_required and did not pass; no merge/approval.
+- #253 c4,needs-info,reviews0,reviewcomments0,comments4,MERGEABLE/CLEAN,
+  REST fields unchanged. Waiting: maintainer review of#288 (no extra
+  device validation planned/promised) and#253 author3/3 clean-boot
+  evidence (not subject to48h close). No actionable own-side code task.
+- main=origin1736bc890fe28de25c4207d9fba8fd8226b432c7; android-build
+  53232227991 completed/success. Latest Shark-en_2.6.21 unchanged.
+  #282 closed completed/locked and shipped in2.6.21;#285/#286/#287/#276
+  closed. The16:30 Jan1 record retains firsthand OP16 .302 caveat;
+  19:30 record notes device MTP-only. No additional release authorized
+  or needed.
+- gbl_root_hawi code/release unchanged: upstream main
+  d9a0f4b4d864d2e7e8ecf9ffff4d281ec06c56ff (2026-12-14),release/tag
+  1.1.28,openPR0; fork main
+  c135862b95d887492ba6b6fcb81ca51ea418195e,compare ahead5/behind0.
+  Latest scheduled Sync upstream53130727617 completed/success atfork
+  c135862;no dispatch needed.
+- Awesome rotation CVE-2026-64366: upstream=fork main
+  8e31de08c716c565e64bd33e8e963a8070aaa073 identical,upstream dated
+  2026-12-22T18:46:13Z; release0,tag0,openPR0,open issues0; MPL-2.0.
+  Same SHA as existing review,no new commit/profile/validation.
+  Assessment unchanged: strongest future OP16 fallback candidate for R&D,
+  still lacking3 consecutive clean-boot successes and a proper profile
+  plan; per-boot LKO not distributed. MPL-2.0 file-level obligations and
+  GPL-2.0-only/Shark-en GPL-3.0 concern remain watch-only;no code
+  imported/no device test.
+
 ### 10:52-10:54 JST Jan2 2027 own-side: PR#288 reopened after mistaken closure
 
 - Owner corrected policy: user-run validation PRs are welcome; this project
