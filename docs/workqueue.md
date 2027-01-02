@@ -10565,6 +10565,39 @@ labels bug,needs-info. CI run51844163816 on28278b5 completed success
   support promise. #95 CLOSED/COMPLETED c21. No on-device test/claim.
 - Post-record docs commit follows; main code/tag already155797c.
 
+### 02:00 JST Jan3 2027 patrol: closed three Poco X8 Pro new-device requests
+
+- Scope: 01:00:30-02:00JST. At start Open Issue4 (#290 needs-info + new
+  #291,#292,#293), Open PR1 #253. New Issues3 (#291 "KLEE" by
+  mukovozciksergej57-ui at01:33:30JST; #292 "Klee"01:36:32JST; #293 "KLEE-
+  Poco x8p XPJRU 4.0.2.0"01:43:12JST), new PRs0, incoming comments0,
+  reviewcomments0,reviews0. After triage: closed3, Open Issue1 (#290),
+  Open PR1 (#253).
+- Read all three bodies: same user asks to add Poco X8 Pro/Klee, RU XPJRU
+  4.0.2.0, HyperOS4 kernel6.6.118-android15-8-g0908354dac1b-ab16143355-4k;
+  says it worked on HyperOS3. This is an explicit new-device support request
+  outside the original five families, not an existing supported bug. Posted
+  one short English policy comment each and closed all as not planned:
+  #291 primary comment8311975645, #292 duplicate comment8311976541, #293
+  duplicate comment8311977236; closed_at17:00:33/36/38Z. No support promised.
+- #290 unchanged (comments2,needs-info,last comment15:44:40Z). No additional
+  #290 comment per owner instruction. #253 unchanged. No other open issue.
+- main=origin d82bb118141896c51918116dd447d1d2aa72d4e1. android-build
+  53325255056 success for d82bb11. runner-build53324982885 success for
+  f3b20ac (ETXTBSY fix verification completed at01:30 own-side check).
+  Latest release Shark-en_2.6.21 unchanged. No remaining own-side code task.
+- gbl_root_hawi unchanged: upstream main d9a0f4b4..., release1.1.28,
+  openPR0; fork main c135862..., ahead5/behind0; latest scheduled
+  Sync53284936169 success; no dispatch needed.
+- AwesomeHyper rotation CVE-2026-97935: upstream=fork main e42795d...,
+  2026-12-24T22:01:16Z; release0,tag0,openPR0. Other4 quick check all
+  upstream=fork at documented baselines (80770,64366,90329,80521).
+  GPL-2.0-only caution for97935 and existing license notes unchanged;
+  no new profile/validation, no code import/device test.
+- Priority: #291-293 were closed per policy; #290 remains the only open Issue.
+  Next needed input: owner on-device verification of the ETXTBSY fix;
+  #290 recurrence evidence; #253 author3/3 clean-boot evidence.
+
 ### 01:30 JST Jan3 2027 own-side check: runner-build pin verification passed
 
 - Live01:30JST: main=origin f3b20ac13811a097b573a1b8d0e9b4e3a4fdd660.
